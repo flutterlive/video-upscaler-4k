@@ -245,8 +245,23 @@
   .faq details[open] summary::after{content:"–"}
   .faq .faq-body{padding:0 18px 17px;color:var(--muted)}
   .faq .faq-body p{margin:0}
-  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 34px;color:var(--muted);font-size:.9rem}
-  .foot-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:30px 0 38px;color:var(--muted);font-size:.9rem}
+  .foot-in{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+  .foot-brand{max-width:30rem}
+  .foot-brand b{color:var(--ink)}
+  .foot-creator{margin:6px 0 0;line-height:1.55}
+  .creator-links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:2px 0 0;padding:0}
+  .creator-links a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none;transition:border-color .13s,background .13s}
+  .creator-links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .creator-links a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .creator-links svg{flex:none;color:var(--accent)}
+  .creator-links .handle{color:var(--muted);font-weight:650}
+  @media (max-width:560px){
+    .foot-in{flex-direction:column}
+    .creator-links{width:100%}
+    .creator-links li{flex:1 1 100%}
+    .creator-links a{width:100%;justify-content:center}
+  }
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .offscreen-canvas{position:fixed;left:-10px;top:-10px;width:2px;height:2px;opacity:0;pointer-events:none}
   .conversion-source{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
@@ -644,8 +659,32 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span><b style="color:var(--ink)">UltraScale 4K</b> — free video upscaler by Rehman Flutter</span>
-    <span>Upscale to 1080p · 2K · 4K, privately in your browser.</span>
+    <div class="foot-brand">
+      <span><b>UltraScale 4K</b> — free video upscaler by Rehman Flutter</span>
+      <p class="foot-creator">Created by Rehman Flutter. Upscale to 1080p · 2K · 4K, privately in your browser. Follow along and explore more free tools:</p>
+    </div>
+    <nav aria-label="Creator links">
+      <ul class="creator-links">
+        <li>
+          <a href="https://www.instagram.com/rehmanflutter" target="_blank" rel="noopener noreferrer" aria-label="Instagram @rehmanflutter (opens in a new tab)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram <span class="handle">@rehmanflutter</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/rehmanflutter" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn @rehmanflutter (opens in a new tab)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3.2 9.2h3.56V21H3.2V9.2Zm5.9 0h3.42v1.61h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47V21h-3.57v-5.83c0-1.39-.02-3.18-1.94-3.18-1.94 0-2.24 1.52-2.24 3.08V21H9.1V9.2Z"/></svg>
+            <span>LinkedIn <span class="handle">@rehmanflutter</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://rehmanfluttertools.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio — Rehman Flutter Tools (opens in a new tab)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4 5.8 4 9.5s-1.3 6.9-4 9.5c-2.7-2.6-4-5.8-4-9.5s1.3-6.9 4-9.5Z"/></svg>
+            <span>Portfolio</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </footer>
 
