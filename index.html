@@ -1,0 +1,2591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>UltraScale 4K — Free Video Upscaler | Convert Video to 1080p, 2K &amp; 4K Online</title>
+<meta name="description" content="Upload any video and upscale it to crisp 1080p, 2K or 4K with sharpen, denoise and colour enhancement. Free, no watermark, no sign-up — conversion happens privately in your browser." />
+<meta name="keywords" content="video upscaler, upscale video to 4k, 720p to 4k converter, video enhancer online, convert video to 1080p, 2k video converter, hd video converter free" />
+<meta name="author" content="Rehman Flutter" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="UltraScale 4K — Free Video Upscaler to 1080p, 2K &amp; 4K" />
+<meta property="og:description" content="Turn a 720p or any video into high-quality 1080p, 2K or 4K. Sharpen, denoise, boost colour and export — free, private, in your browser." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="UltraScale 4K — Free Video Upscaler" />
+<meta name="twitter:description" content="Upscale any video to 1080p, 2K or 4K in your browser. No watermark, no upload to a server." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UltraScale 4K Video Upscaler","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rehman Flutter"},"description":"Free online video upscaler: convert any video to 1080p, 2K or 4K with sharpening, denoising and colour enhancement, entirely in the browser."}
+</script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef1f6; --bg2:#e2e8f2; --panel:#ffffff; --panel2:#f4f7fb;
+    --ink:#101722; --muted:#5a6a80; --line:#d5deea;
+    --accent:#0e9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
+    --amber:#b97a08; --amber-soft:#fdf0d7;
+    --danger:#c22f3d; --danger-soft:#fde7e9;
+    --stage:#0b0f16; --shadow:0 18px 44px rgba(16,32,58,.13);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0e15; --bg2:#0d1320; --panel:#131b29; --panel2:#0f1622;
+      --ink:#eef3fa; --muted:#93a5bc; --line:#24334a;
+      --accent:#22c98a; --accent-ink:#04150d; --accent-soft:#0d2e21;
+      --amber:#f2b544; --amber-soft:#2e230d;
+      --danger:#ff7a86; --danger-soft:#331419;
+      --stage:#05080d; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-sans-system,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,summary{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.06rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:36px;height:36px;border-radius:10px;background:var(--stage);color:#2ee6a8;display:grid;place-items:center;font-size:.72rem;font-weight:900;letter-spacing:.02em;border:1px solid var(--line);flex:none}
+  .brand small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .topnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 11px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  .topnav a:hover{color:var(--ink);background:var(--panel2)}
+  .brand{white-space:nowrap}
+  @media (max-width:640px){
+    .topnav a{padding:8px 7px;font-size:.86rem}
+    .brand small{display:none}
+    .topnav a:nth-child(2),.topnav a:nth-child(3){display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:28px} }
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{font-size:clamp(2rem,5.4vw,3.35rem);line-height:1.08;letter-spacing:-.025em;margin:16px 0 14px;font-weight:850}
+  h1 .hl{color:var(--accent)}
+  .lede{color:var(--muted);font-size:1.08rem;margin:0 0 20px;max-width:34rem}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-weight:600;font-size:.93rem}
+  .hero-points li{display:flex;gap:7px;align-items:center}
+  .hero-points svg{flex:none;color:var(--accent)}
+  .res-row{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+  .res-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 13px;text-align:center;min-width:84px}
+  .res-chip b{display:block;font-size:1.02rem}
+  .res-chip span{font-size:.72rem;color:var(--muted);font-weight:600}
+
+  /* ---------- dropzone ---------- */
+  .dropzone{
+    background:var(--panel);border:2px dashed var(--line);border-radius:22px;
+    padding:34px 24px;text-align:center;box-shadow:var(--shadow);
+    transition:border-color .15s,background .15s,transform .15s;
+  }
+  .dropzone.drag{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.01)}
+  .dz-icon{width:68px;height:68px;margin:0 auto 14px;border-radius:19px;background:var(--stage);display:grid;place-items:center;color:#2ee6a8}
+  .dropzone h2{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.01em}
+  .dropzone p{margin:0 auto 18px;color:var(--muted);max-width:22rem;font-size:.95rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border:0;border-radius:13px;padding:13px 22px;min-height:50px;
+    font-weight:750;font-size:1rem;text-decoration:none;transition:filter .12s,transform .12s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+  .dz-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .dz-note{margin-top:16px!important;font-size:.82rem!important}
+  .hidden-file{display:none}
+
+  /* ---------- generic sections ---------- */
+  section.block{padding:34px 0 6px}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-size:clamp(1.45rem,3.4vw,2rem);letter-spacing:-.02em;margin:0 0 6px}
+  .sec-head p{color:var(--muted);margin:0;max-width:42rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .hidden{display:none!important}
+
+
+  .banner{border-radius:14px;padding:14px 16px;margin:18px 0 0;font-size:.95rem;display:flex;gap:11px;align-items:flex-start}
+  .banner svg{flex:none;margin-top:2px}
+  .banner-warn{background:var(--amber-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent)}
+  .banner-error{background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--danger) 45%,transparent)}
+  .banner b{font-weight:750}
+
+  /* ---------- workspace ---------- */
+  .ws-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  @media (max-width:900px){ .ws-grid{grid-template-columns:1fr} }
+  .stage{background:var(--stage);border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;display:grid;place-items:center;min-height:220px}
+  .stage video{width:100%;max-height:460px;display:block;background:#000}
+  .result-stage{position:relative}
+  .result-poster{width:100%;max-height:460px;object-fit:contain;display:block;background:#000}
+  .play-preview{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:15px 26px;min-height:56px;font-weight:800;font-size:1.02rem;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .play-preview:active{transform:translate(-50%,-50%) scale(.98)}
+  .filebar{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .filebar .fname{font-weight:700;word-break:break-all;flex:1;min-width:140px}
+  .filebar .btn{min-height:42px;padding:8px 14px;font-size:.9rem}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+  @media (max-width:520px){ .info-grid{grid-template-columns:repeat(2,1fr)} }
+  .info-cell{background:var(--panel);padding:13px 16px}
+  .info-cell span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .info-cell b{font-size:1.04rem}
+  .info-cell small{color:var(--muted);font-weight:600}
+
+  .panel-pad{padding:20px}
+  .panel-pad h3{margin:0 0 4px;font-size:1.08rem}
+  .panel-pad .sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  .step-tag{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:850;vertical-align:-6px;margin-right:8px}
+
+  .quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:520px){ .quality-grid{grid-template-columns:1fr} }
+  .q-card{
+    text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:15px;
+    padding:15px 14px;min-height:104px;position:relative;transition:border-color .13s,background .13s;width:100%;
+  }
+  .q-card:hover{border-color:var(--accent)}
+  .q-card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .q-card .q-name{font-size:1.35rem;font-weight:850;letter-spacing:-.01em;display:block}
+  .q-card .q-dims{display:block;font-weight:700;font-size:.92rem;margin-top:2px}
+  .q-card .q-meta{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+  .q-badge{position:absolute;top:10px;right:10px;background:var(--accent);color:var(--accent-ink);font-size:.66rem;font-weight:850;letter-spacing:.06em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+  .q-check{position:absolute;bottom:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;background:var(--panel)}
+  .q-card[aria-pressed="true"] .q-check{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .preset-btn{border:1.5px solid var(--line);background:var(--panel2);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:700;font-size:.92rem}
+  .preset-btn[aria-pressed="true"]{background:var(--stage);color:#2ee6a8;border-color:var(--stage)}
+  .slider-row{display:grid;grid-template-columns:118px 1fr 46px;gap:12px;align-items:center;padding:7px 0}
+  @media (max-width:420px){ .slider-row{grid-template-columns:96px 1fr 42px;gap:8px} }
+  .slider-row label{font-weight:650;font-size:.93rem}
+  .slider-row output{text-align:right;font-weight:750;font-size:.92rem}
+  input[type="range"]{width:100%;accent-color:var(--accent);height:36px;margin:0}
+  .enhance-preview{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--stage)}
+  .enhance-preview canvas{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}
+  .enhance-preview figcaption{padding:8px 12px;font-size:.8rem;color:var(--muted);background:var(--panel2)}
+  figure{margin:0}
+
+  .toggle-row{display:flex;align-items:center;gap:13px;padding:14px 0 4px}
+  .toggle-row .t-text{flex:1}
+  .toggle-row .t-text b{display:block}
+  .toggle-row .t-text span{color:var(--muted);font-size:.86rem}
+  .switch{flex:none;display:inline-block}
+  .switch input{
+    appearance:none;-webkit-appearance:none;width:56px;height:36px;margin:0;cursor:pointer;
+    border-radius:999px;background:var(--line);position:relative;transition:background .15s;vertical-align:middle;
+  }
+  .switch input::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .15s}
+  .switch input:checked{background:var(--accent)}
+  .switch input:checked::after{transform:translateX(20px)}
+  .switch input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .switch .track{display:none}
+
+  .summary-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:.94rem}
+  .summary-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}
+  .summary-box dt{color:var(--muted);font-weight:600}
+  .summary-box dd{margin:0;font-weight:750;text-align:right;word-break:break-word}
+  .convert-btn{width:100%;font-size:1.08rem;padding:16px;min-height:58px}
+  .fine{color:var(--muted);font-size:.84rem;margin:11px 0 0;text-align:center}
+
+  /* ---------- progress / result ---------- */
+  .progress-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .progress-head .pct{font-size:2rem;font-weight:850;letter-spacing:-.02em}
+  .progress-track{height:14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:12px 0}
+  .progress-fill{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .25s linear}
+  .progress-meta{display:flex;gap:8px 22px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;font-weight:600}
+  .progress-meta b{color:var(--ink)}
+  .status-line{margin:12px 0 0;font-weight:650}
+  .ba-toggle{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+  .ba-toggle button{border:0;background:transparent;border-radius:999px;padding:9px 18px;min-height:42px;font-weight:750;color:var(--muted)}
+  .ba-toggle button[aria-pressed="true"]{background:var(--stage);color:#2ee6a8}
+  .compare-table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:16px}
+  .compare-table th,.compare-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .compare-table th{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  .compare-table td:last-child{font-weight:750}
+  .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .result-actions .btn{flex:1;min-width:170px}
+  .success-note{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:600}
+  .success-note svg{flex:none;color:var(--accent);margin-top:2px}
+
+  /* ---------- info sections ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
+  .step-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step-num{width:38px;height:38px;border-radius:12px;background:var(--stage);color:#2ee6a8;font-weight:850;display:grid;place-items:center;margin-bottom:12px}
+  .step-card h3{margin:0 0 6px;font-size:1.05rem}
+  .step-card p{margin:0;color:var(--muted);font-size:.94rem}
+  .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){ .guide{grid-template-columns:1fr} }
+  .guide-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .guide-card .g-name{font-size:1.5rem;font-weight:850}
+  .guide-card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+  .guide-card li{margin:4px 0}
+  .honest{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);border-radius:var(--radius);padding:20px 22px}
+  .honest h3{margin:0 0 8px}
+  .honest p{margin:0 0 8px}
+  .honest p:last-child{margin-bottom:0}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .faq summary{padding:16px 18px;font-weight:750;cursor:pointer;min-height:52px;display:flex;align-items:center;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--accent);font-weight:800;padding-left:14px}
+  .faq details[open] summary::after{content:"–"}
+  .faq .faq-body{padding:0 18px 17px;color:var(--muted)}
+  .faq .faq-body p{margin:0}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 34px;color:var(--muted);font-size:.9rem}
+  .foot-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .offscreen-canvas{position:fixed;left:-10px;top:-10px;width:2px;height:2px;opacity:0;pointer-events:none}
+  .conversion-source{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="UltraScale 4K home">
+      <span class="brand-mark">4K</span>
+      <span>UltraScale 4K<small>VIDEO UPSCALER · BY REHMAN FLUTTER</small></span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#upscaler">Upscaler</a>
+      <a href="#how">How it works</a>
+      <a href="#guide">Quality guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO + UPLOAD ================= -->
+  <div class="hero" id="upscaler">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i> Free · No watermark · No sign-up</span>
+        <h1>Turn any video into crisp <span class="hl">1080p, 2K or 4K</span></h1>
+        <p class="lede">Upload a 720p clip — or any video — pick your quality, sharpen and clean it up, then export a high-quality HD file. Everything runs privately in your browser, so your video is never uploaded to a server.</p>
+        <ul class="hero-points">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1080p / 2K / 4K export</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sharpen + denoise</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Audio kept</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% private</li>
+        </ul>
+        <div class="res-row" aria-hidden="true">
+          <div class="res-chip"><b>720p</b><span>1280 × 720</span></div>
+          <div class="res-chip"><b>1080p</b><span>1920 × 1080</span></div>
+          <div class="res-chip"><b>2K</b><span>2560 × 1440</span></div>
+          <div class="res-chip"><b>4K</b><span>3840 × 2160</span></div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        </div>
+        <h2>Drop your video here</h2>
+        <p>Drag &amp; drop a video file, or choose one from your device. MP4, WebM and MOV work in most browsers.</p>
+        <div class="dz-actions">
+          <button class="btn btn-primary" id="chooseBtn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>
+            Choose video
+          </button>
+          <button class="btn btn-ghost" id="sampleBtn" type="button">Try a sample 720p clip</button>
+        </div>
+        <input class="hidden-file" type="file" id="fileInput" accept="video/*,.mp4,.webm,.mov,.m4v" aria-label="Choose a video file" />
+        <p class="dz-note">Your file stays on your device. Shorter clips convert fastest — 4K is heavy work for a phone.</p>
+      </div>
+    </div>
+
+    <div class="banner banner-warn hidden" id="supportBanner" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5m0 3.5v.5"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div id="supportBannerText"></div>
+    </div>
+    <div class="banner banner-error hidden" id="errorBox" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5m0 3.5v.5"/></svg>
+      <div id="errorText"></div>
+    </div>
+  </div>
+
+
+  <!-- ================= WORKSPACE ================= -->
+  <section class="block hidden" id="workspace" aria-label="Video upscaler workspace">
+    <div class="sec-head">
+      <h2>Your video</h2>
+      <p>Check the original, choose the output quality, tune the enhancement, then convert.</p>
+    </div>
+    <div class="ws-grid">
+
+      <div class="card" style="overflow:hidden">
+        <div class="stage">
+          <video id="previewVideo" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="filebar">
+          <span class="fname" id="fileName">video.mp4</span>
+          <button class="btn btn-ghost" id="replaceBtn" type="button">Replace</button>
+          <button class="btn btn-ghost" id="removeBtn" type="button">Remove</button>
+        </div>
+        <div class="info-grid">
+          <div class="info-cell"><span>Resolution</span><b id="infoRes">—</b><br><small id="infoResLabel"></small></div>
+          <div class="info-cell"><span>Frame rate</span><b id="infoFps">Detecting…</b></div>
+          <div class="info-cell"><span>Duration</span><b id="infoDur">—</b></div>
+          <div class="info-cell"><span>File size</span><b id="infoSize">—</b></div>
+          <div class="info-cell"><span>Aspect ratio</span><b id="infoAspect">—</b></div>
+          <div class="info-cell"><span>Format</span><b id="infoType">—</b></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card panel-pad" style="margin-bottom:20px">
+          <h3><span class="step-tag">1</span>Choose output quality</h3>
+          <p class="sub">Your video keeps its exact shape — vertical and square videos are never stretched.</p>
+          <div class="quality-grid" role="group" aria-label="Output quality">
+            <button class="q-card" type="button" data-quality="1080" aria-pressed="false">
+              <span class="q-name">1080p</span>
+              <span class="q-dims mono" data-dims>1920 × 1080</span>
+              <span class="q-meta">Full HD · ~12 Mbps<br>Fast, great for phones</span>
+              <span class="q-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </button>
+            <button class="q-card" type="button" data-quality="1440" aria-pressed="false">
+              <span class="q-badge">Popular</span>
+              <span class="q-name">2K</span>
+              <span class="q-dims mono" data-dims>2560 × 1440</span>
+              <span class="q-meta">Quad HD · ~18 Mbps<br>Sharp on big screens</span>
+              <span class="q-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </button>
+            <button class="q-card" type="button" data-quality="2160" aria-pressed="true">
+              <span class="q-badge">Ultra HD</span>
+              <span class="q-name">4K</span>
+              <span class="q-dims mono" data-dims>3840 × 2160</span>
+              <span class="q-meta">Ultra HD · ~28 Mbps<br>Maximum quality</span>
+              <span class="q-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </button>
+          </div>
+          <p class="fine" id="qualityHint" style="text-align:left"></p>
+        </div>
+
+        <div class="card panel-pad">
+          <h3><span class="step-tag">2</span>Enhance the picture</h3>
+          <p class="sub">Auto is set for you: your video's resolution and brightness are analysed and safe settings are chosen automatically, keeping the original colour and brightness — no blown-out light patches or flicker. You can still pick a preset or fine-tune below.</p>
+          <div class="preset-row" role="group" aria-label="Enhancement preset">
+            <button class="preset-btn" type="button" data-preset="auto" aria-pressed="true">Auto</button>
+            <button class="preset-btn" type="button" data-preset="natural" aria-pressed="false">Natural</button>
+            <button class="preset-btn" type="button" data-preset="hd" aria-pressed="false">HD Enhance</button>
+            <button class="preset-btn" type="button" data-preset="ultra" aria-pressed="false">Ultra Sharp</button>
+            <button class="preset-btn" type="button" data-preset="custom" aria-pressed="false" disabled>Custom</button>
+          </div>
+          <p class="fine" id="autoNote" style="text-align:left;margin:2px 0 8px" aria-live="polite">Auto will analyse your video as soon as it loads.</p>
+
+          <div class="slider-row">
+            <label for="sSharpen">Sharpen</label>
+            <input type="range" id="sSharpen" min="0" max="100" step="1" value="12" />
+            <output id="oSharpen" for="sSharpen">12</output>
+          </div>
+          <div class="slider-row">
+            <label for="sSmooth">Denoise / smooth</label>
+            <input type="range" id="sSmooth" min="0" max="100" step="1" value="8" />
+            <output id="oSmooth" for="sSmooth">8</output>
+          </div>
+          <div class="slider-row">
+            <label for="sContrast">Contrast</label>
+            <input type="range" id="sContrast" min="80" max="130" step="1" value="101" />
+            <output id="oContrast" for="sContrast">101</output>
+          </div>
+          <div class="slider-row">
+            <label for="sColor">Colour boost</label>
+            <input type="range" id="sColor" min="80" max="150" step="1" value="102" />
+            <output id="oColor" for="sColor">102</output>
+          </div>
+          <div class="slider-row">
+            <label for="sBright">Brightness</label>
+            <input type="range" id="sBright" min="85" max="115" step="1" value="100" />
+            <output id="oBright" for="sBright">100</output>
+          </div>
+
+          <figure class="enhance-preview">
+            <canvas id="enhanceCanvas" width="640" height="360"></canvas>
+            <figcaption>Live enhancement preview — press play on your video above, or scrub to any frame.</figcaption>
+          </figure>
+
+          <div class="toggle-row">
+            <div class="t-text">
+              <b>Keep original audio</b>
+              <span>Copy the sound into the converted video.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="keepAudio" checked aria-label="Keep original audio" />
+              <span class="track"></span>
+            </label>
+          </div>
+
+          <div class="summary-box" aria-live="polite">
+            <dl>
+              <dt>Output size</dt><dd class="mono" id="sumDims">3840 × 2160 (4K)</dd>
+              <dt>Export format</dt><dd id="sumFormat">Checking your browser…</dd>
+              <dt>Video bitrate</dt><dd id="sumBitrate">~28 Mbps</dd>
+              <dt>Estimated file</dt><dd id="sumEst">—</dd>
+            </dl>
+          </div>
+
+          <h3><span class="step-tag">3</span>Convert &amp; export</h3>
+          <p class="sub">Conversion is frame-accurate: every original frame is processed one by one, so the output keeps the exact same duration, speed, frame rate and audio — only the resolution changes. Keep this tab open and your screen on.</p>
+          <button class="btn btn-primary convert-btn" id="convertBtn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+            <span id="convertBtnText">Convert to 4K</span>
+          </button>
+          <p class="fine">Free · no watermark · your video never leaves this device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESS ================= -->
+  <section class="block hidden" id="progressSection" aria-label="Conversion progress">
+    <div class="card panel-pad">
+      <div class="progress-head">
+        <span class="pct" id="progressPct">0%</span>
+        <div>
+          <h2 style="margin:0;font-size:1.25rem" id="progressTitle">Converting…</h2>
+          <div style="color:var(--muted);font-size:.92rem" id="progressSub">Upscaling every frame. Please keep this tab open.</div>
+        </div>
+        <button class="btn btn-ghost" id="cancelBtn" type="button" style="margin-left:auto">Cancel</button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Conversion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-meta">
+        <span>Elapsed <b id="metaElapsed">0:00</b></span>
+        <span>Remaining <b id="metaRemaining">—</b></span>
+        <span>Frames <b id="metaFrames">0</b></span>
+        <span>Output <b class="mono" id="metaDims">—</b></span>
+      </div>
+      <p class="status-line" id="statusLine" aria-live="polite">Starting…</p>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="block hidden" id="resultSection" aria-label="Converted video result">
+    <div class="sec-head">
+      <h2>Your converted video is ready</h2>
+      <p>Compare before and after, then download the exported file.</p>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div class="panel-pad" style="padding-bottom:0">
+        <div class="success-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>
+          <span id="successText">Conversion complete.</span>
+        </div>
+        <div class="ba-toggle" role="group" aria-label="Before and after view">
+          <button type="button" id="baBefore" aria-pressed="false">Before (original)</button>
+          <button type="button" id="baAfter" aria-pressed="true">After (converted)</button>
+        </div>
+      </div>
+      <div class="stage result-stage" style="border-radius:0">
+        <img id="resultPoster" class="result-poster hidden" alt="Final frame of your converted video" />
+        <video id="beforeVideo" controls playsinline preload="none" class="hidden"></video>
+        <video id="afterVideo" controls playsinline preload="none" class="hidden"></video>
+        <button class="play-preview hidden" id="playPreviewBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+          <span id="playPreviewText">Play preview</span>
+        </button>
+      </div>
+      <div class="panel-pad">
+        <table class="compare-table">
+          <thead><tr><th></th><th>Original</th><th>Converted</th></tr></thead>
+          <tbody>
+            <tr><td>Resolution</td><td class="mono" id="cmpResBefore">—</td><td class="mono" id="cmpResAfter">—</td></tr>
+            <tr><td>Duration</td><td id="cmpDurBefore">—</td><td id="cmpDurAfter">—</td></tr>
+            <tr><td>Frame rate</td><td id="cmpFpsBefore">—</td><td id="cmpFpsAfter">—</td></tr>
+            <tr><td>File size</td><td id="cmpSizeBefore">—</td><td id="cmpSizeAfter">—</td></tr>
+            <tr><td>Format</td><td id="cmpFmtBefore">—</td><td id="cmpFmtAfter">—</td></tr>
+          </tbody>
+        </table>
+        <div class="result-actions">
+          <a class="btn btn-primary" id="downloadBtn" href="#" download>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+            <span id="downloadText">Download video</span>
+          </a>
+          <button class="btn btn-ghost" id="againBtn" type="button">Convert at another quality</button>
+          <button class="btn btn-ghost" id="newVideoBtn" type="button">Upscale a new video</button>
+        </div>
+        <p class="fine" style="text-align:left">The preview loads only when you press Play, so the page stays fast after a 4K conversion — your download above is ready immediately.</p>
+        <p class="fine" style="text-align:left">Tip: open the downloaded file in your gallery or editor and check its properties — the resolution shown there is the real exported size.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="block" id="how">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>Three steps, no software to install and nothing to upload to a server.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Upload your video</h3>
+        <p>Drop in any clip — 480p, 720p, a phone recording or a screen capture. We read its resolution, frame rate, duration and size instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Pick 1080p, 2K or 4K</h3>
+        <p>Choose the output quality. Enhancement is set automatically: your video's resolution and brightness are analysed and gentle, safe settings are applied identically to every frame — original colour and brightness, no blown-out light patches or flicker — while the picture is scaled up smoothly, never stretched.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Export &amp; download</h3>
+        <p>Every frame is re-encoded at a high bitrate (up to ~28 Mbps for 4K) with its original audio and exact original timing — same duration, same speed, no slow or frozen ending — ready for YouTube, TikTok, Instagram or your TV.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUALITY GUIDE ================= -->
+  <section class="block" id="guide">
+    <div class="sec-head">
+      <h2>Which quality should you choose?</h2>
+      <p>Higher is sharper on big screens, but files get bigger and conversion gets heavier — especially on phones.</p>
+    </div>
+    <div class="guide">
+      <div class="guide-card">
+        <div class="g-name">1080p <span style="font-size:.9rem;color:var(--muted)">Full HD</span></div>
+        <ul>
+          <li><b class="mono">1920 × 1080</b> for widescreen video</li>
+          <li>~12 Mbps high-quality export</li>
+          <li>Best for: phones, WhatsApp, Instagram, fast sharing</li>
+          <li>Lightest conversion — works on almost any device</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <div class="g-name">2K <span style="font-size:.9rem;color:var(--muted)">Quad HD</span></div>
+        <ul>
+          <li><b class="mono">2560 × 1440</b> for widescreen video</li>
+          <li>~18 Mbps high-quality export</li>
+          <li>Best for: YouTube, laptops, monitors, editing</li>
+          <li>A strong balance of sharpness and file size</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <div class="g-name">4K <span style="font-size:.9rem;color:var(--muted)">Ultra HD</span></div>
+        <ul>
+          <li><b class="mono">3840 × 2160</b> for widescreen video</li>
+          <li>~28 Mbps maximum-quality export</li>
+          <li>Best for: 4K TVs, YouTube 4K, archiving</li>
+          <li>Heavy on phones — use short clips or a computer</li>
+        </ul>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:.92rem;margin:14px 2px 0">Vertical videos (like Reels and TikTok) keep their shape and scale to the matching short side: a 9:16 clip becomes 1080×1920 at 1080p, 1440×2560 at 2K, and 2160×3840 at 4K. The exact output size for your video is always shown before you convert.</p>
+  </section>
+
+  <!-- ================= HONEST NOTE ================= -->
+  <section class="block" aria-label="What upscaling can and cannot do">
+    <div class="honest">
+      <h3>Honest note: what upscaling can — and cannot — do</h3>
+      <p>Upscaling increases the <b>resolution</b> of your video and, with sharpening and denoising, makes it look cleaner and crisper on HD and 4K screens. What no tool can do is invent true 4K detail that was never recorded: a blurry 720p clip becomes a sharp, clean 4K-sized file, but it will not gain detail that the original camera never captured.</p>
+      <p>4K conversion is also heavy work. On a phone, convert shorter clips, close other apps, keep the screen on, and use Chrome for the best result. If 4K fails or feels too slow on your device, 1080p or 2K will still be a big, visible upgrade from 720p.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= FAQ ================= -->
+  <section class="block faq" id="faq">
+    <div class="sec-head">
+      <h2>Frequently asked questions</h2>
+    </div>
+    <details>
+      <summary>Is my video uploaded to a server?</summary>
+      <div class="faq-body"><p>No. UltraScale 4K converts your video entirely inside your browser, on your own device. Your file is never sent anywhere, which is also why conversion speed depends on your phone or computer.</p></div>
+    </details>
+    <details>
+      <summary>Can a 720p video really become 4K?</summary>
+      <div class="faq-body"><p>It becomes a real 3840×2160 file that plays as 4K on TVs and YouTube, with sharpening, denoising and colour enhancement applied to every frame. It cannot invent detail that was not in the original recording, so expect a cleaner, crisper picture rather than true camera-4K detail.</p></div>
+    </details>
+    <details>
+      <summary>What does the Auto enhancement do?</summary>
+      <div class="faq-body"><p>As soon as your video loads, Auto analyses its resolution, average brightness, bright highlights and colour, then sets gentle sharpening, denoising, contrast, colour and brightness for you — capped at safe levels, with extra protection if your highlights are already bright. The same fixed settings are applied to every frame, so the converted video keeps the original colour and brightness with no white light patches and no flicker. You can still choose a preset or move the sliders yourself at any time.</p></div>
+    </details>
+    <details>
+      <summary>Will the duration, speed or voice change?</summary>
+      <div class="faq-body"><p>No. Conversion processes your video frame by frame offline — not by playing and recording it — and writes each frame with its original timestamp, frame rate and audio. The exported video has the same duration and speed as the original, with no slow tail, black ending, freeze or repeated voice; only the resolution and picture quality change. Depending on your device this can take less or more time than the video's length.</p></div>
+    </details>
+    <details>
+      <summary>What format will I download — MP4 or WebM?</summary>
+      <div class="faq-body"><p>MP4 (H.264 video with AAC audio where your browser supports it, otherwise Opus audio) in Chrome and Edge, encoded frame-by-frame with exact original timing. On browsers without that encoder, a clearly labelled real-time fallback exports MP4 or WebM instead — the format for your browser is shown before you convert.</p></div>
+    </details>
+    <details>
+      <summary>My vertical video — will it be stretched?</summary>
+      <div class="faq-body"><p>Never. The aspect ratio is always preserved. A vertical 9:16 video scales to the matching short side (for example 2160×3840 for 4K), and the exact output dimensions are shown on each quality card before you convert.</p></div>
+    </details>
+    <details>
+      <summary>4K conversion failed or my phone got hot. What can I do?</summary>
+      <div class="faq-body"><p>4K is demanding. Try a shorter clip, close other apps, keep the screen on, and use Chrome. If it still struggles, convert to 2K or 1080p instead — both are still a clear upgrade from 720p and much lighter on your device.</p></div>
+    </details>
+    <details>
+      <summary>Is there a watermark or a time limit?</summary>
+      <div class="faq-body"><p>No watermark, no sign-up and no artificial time limit. Very long videos simply take longer and produce larger files, so short-to-medium clips work best in the browser.</p></div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b style="color:var(--ink)">UltraScale 4K</b> — free video upscaler by Rehman Flutter</span>
+    <span>Upscale to 1080p · 2K · 4K, privately in your browser.</span>
+  </div>
+</footer>
+
+<script>/* mp4-muxer 5.2.1 (MIT) — MP4 muxing for frame-accurate WebCodecs export, bundled inline so export never depends on a CDN. */
+"use strict";var Mp4Muxer=(()=>{var e=Object.defineProperty,t=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,s=Object.prototype.hasOwnProperty,a=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},r=(e,t,i)=>(a(e,t,"read from private field"),i?i.call(e):t.get(e)),n=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},o=(e,t,i,s)=>(a(e,t,"write to private field"),s?s.call(e,i):t.set(e,i),i),h=(e,t,i)=>(a(e,t,"access private method"),i),l={};((t,i)=>{for(var s in i)e(t,s,{get:i[s],enumerable:!0})})(l,{ArrayBufferTarget:()=>Me,FileSystemWritableFileStreamTarget:()=>Oe,Muxer:()=>Rt,StreamTarget:()=>We});var d,f,u,m,p,c,w,g,b=new Uint8Array(8),y=new DataView(b.buffer),k=e=>[(e%256+256)%256],T=e=>(y.setUint16(0,e,!1),[b[0],b[1]]),C=e=>(y.setUint32(0,e,!1),[b[1],b[2],b[3]]),v=e=>(y.setUint32(0,e,!1),[b[0],b[1],b[2],b[3]]),S=e=>(y.setUint32(0,Math.floor(e/2**32),!1),y.setUint32(4,e,!1),[b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]]),x=e=>(y.setInt16(0,256*e,!1),[b[0],b[1]]),z=e=>(y.setInt32(0,65536*e,!1),[b[0],b[1],b[2],b[3]]),E=e=>(y.setInt32(0,2**30*e,!1),[b[0],b[1],b[2],b[3]]),A=(e,t=!1)=>{let i=Array(e.length).fill(null).map(((t,i)=>e.charCodeAt(i)));return t&&i.push(0),i},M=e=>e&&e[e.length-1],W=e=>{let t;for(let i of e)(!t||i.presentationTimestamp>t.presentationTimestamp)&&(t=i);return t},O=(e,t,i=!0)=>{let s=e*t;return i?Math.round(s):s},B=e=>{let t=e*(Math.PI/180),i=Math.cos(t),s=Math.sin(t);return[i,s,0,-s,i,0,0,0,1]},U=B(0),D=e=>[z(e[0]),z(e[1]),E(e[2]),z(e[3]),z(e[4]),E(e[5]),z(e[6]),z(e[7]),E(e[8])],j=e=>e?"object"!=typeof e?e:Array.isArray(e)?e.map(j):Object.fromEntries(Object.entries(e).map((([e,t])=>[e,j(t)]))):e,R=e=>e>=0&&e<2**32,I=(e,t,i)=>({type:e,contents:t&&new Uint8Array(t.flat(10)),children:i}),N=(e,t,i,s,a)=>I(e,[k(t),C(i),s??[]],a),V=e=>({type:"mdat",largeSize:e}),F=(e,t,i=!1)=>I("moov",null,[L(t,e),...e.map((e=>$(e,t))),i?me(e):null]),L=(e,t)=>{let i=O(Math.max(0,...t.filter((e=>e.samples.length>0)).map((e=>{const t=W(e.samples);return t.presentationTimestamp+t.duration}))),Bt),s=Math.max(...t.map((e=>e.id)))+1,a=!R(e)||!R(i),r=a?S:v;return N("mvhd",+a,0,[r(e),r(e),v(Bt),r(i),z(1),x(1),Array(10).fill(0),D(U),Array(24).fill(0),v(s)])},$=(e,t)=>I("trak",null,[P(e,t),H(e,t)]),P=(e,t)=>{let i,s=W(e.samples),a=O(s?s.presentationTimestamp+s.duration:0,Bt),r=!R(t)||!R(a),n=r?S:v;return i="video"===e.info.type?"number"==typeof e.info.rotation?B(e.info.rotation):e.info.rotation:U,N("tkhd",+r,3,[n(t),n(t),v(e.id),v(0),n(a),Array(8).fill(0),T(0),T(0),x("audio"===e.info.type?1:0),T(0),D(i),z("video"===e.info.type?e.info.width:0),z("video"===e.info.type?e.info.height:0)])},H=(e,t)=>I("mdia",null,[_(e,t),q("video"===e.info.type?"vide":"soun"),G(e)]),_=(e,t)=>{let i=W(e.samples),s=O(i?i.presentationTimestamp+i.duration:0,e.timescale),a=!R(t)||!R(s),r=a?S:v;return N("mdhd",+a,0,[r(t),r(t),v(e.timescale),r(s),T(21956),T(0)])},q=e=>N("hdlr",0,0,[A("mhlr"),A(e),v(0),v(0),v(0),A("mp4-muxer-hdlr",!0)]),G=e=>I("minf",null,["video"===e.info.type?J():K(),Q(),Z(e)]),J=()=>N("vmhd",0,1,[T(0),T(0),T(0),T(0)]),K=()=>N("smhd",0,0,[T(0),T(0)]),Q=()=>I("dinf",null,[X()]),X=()=>N("dref",0,0,[v(1)],[Y()]),Y=()=>N("url ",0,1),Z=e=>{const t=e.compositionTimeOffsetTable.length>1||e.compositionTimeOffsetTable.some((e=>0!==e.sampleCompositionTimeOffset));return I("stbl",null,[ee(e),oe(e),he(e),le(e),de(e),fe(e),t?ue(e):null])},ee=e=>N("stsd",0,0,[v(1)],["video"===e.info.type?te(Se[e.info.codec],e):ne(ze[e.info.codec],e)]),te=(e,t)=>{return I(e,[Array(6).fill(0),T(1),T(0),T(0),Array(12).fill(0),T(t.info.width),T(t.info.height),v(4718592),v(4718592),v(0),T(1),Array(32).fill(0),T(24),(i=65535,y.setInt16(0,i,!1),[b[0],b[1]])],[xe[t.info.codec](t),t.info.decoderConfig.colorSpace?re(t):null]);var i},ie={bt709:1,bt470bg:5,smpte170m:6},se={bt709:1,smpte170m:6,"iec61966-2-1":13},ae={rgb:0,bt709:1,bt470bg:5,smpte170m:6},re=e=>I("colr",[A("nclx"),T(ie[e.info.decoderConfig.colorSpace.primaries]),T(se[e.info.decoderConfig.colorSpace.transfer]),T(ae[e.info.decoderConfig.colorSpace.matrix]),k((e.info.decoderConfig.colorSpace.fullRange?1:0)<<7)]),ne=(e,t)=>I(e,[Array(6).fill(0),T(1),T(0),T(0),v(0),T(t.info.numberOfChannels),T(16),T(0),T(0),z(t.info.sampleRate)],[Ee[t.info.codec](t)]),oe=e=>N("stts",0,0,[v(e.timeToSampleTable.length),e.timeToSampleTable.map((e=>[v(e.sampleCount),v(e.sampleDelta)]))]),he=e=>{if(e.samples.every((e=>"key"===e.type)))return null;let t=[...e.samples.entries()].filter((([,e])=>"key"===e.type));return N("stss",0,0,[v(t.length),t.map((([e])=>v(e+1)))])},le=e=>N("stsc",0,0,[v(e.compactlyCodedChunkTable.length),e.compactlyCodedChunkTable.map((e=>[v(e.firstChunk),v(e.samplesPerChunk),v(1)]))]),de=e=>N("stsz",0,0,[v(0),v(e.samples.length),e.samples.map((e=>v(e.size)))]),fe=e=>e.finalizedChunks.length>0&&M(e.finalizedChunks).offset>=2**32?N("co64",0,0,[v(e.finalizedChunks.length),e.finalizedChunks.map((e=>S(e.offset)))]):N("stco",0,0,[v(e.finalizedChunks.length),e.finalizedChunks.map((e=>v(e.offset)))]),ue=e=>N("ctts",0,0,[v(e.compositionTimeOffsetTable.length),e.compositionTimeOffsetTable.map((e=>[v(e.sampleCount),v(e.sampleCompositionTimeOffset)]))]),me=e=>I("mvex",null,e.map(pe)),pe=e=>N("trex",0,0,[v(e.id),v(1),v(0),v(0),v(0)]),ce=(e,t)=>I("moof",null,[we(e),...t.map(be)]),we=e=>N("mfhd",0,0,[v(e)]),ge=e=>{let t=0,i=0,s="delta"===e.type;return i|=+s,t|=s?1:2,t<<24|i<<16},be=e=>I("traf",null,[ye(e),ke(e),Te(e)]),ye=e=>{let t=0;t|=8,t|=16,t|=32,t|=131072;let i=e.currentChunk.samples[1]??e.currentChunk.samples[0],s={duration:i.timescaleUnitsToNextSample,size:i.size,flags:ge(i)};return N("tfhd",0,131128,[v(e.id),v(s.duration),v(s.size),v(s.flags)])},ke=e=>N("tfdt",1,0,[S(O(e.currentChunk.startTimestamp,e.timescale))]),Te=e=>{let t=e.currentChunk.samples.map((e=>e.timescaleUnitsToNextSample)),i=e.currentChunk.samples.map((e=>e.size)),s=e.currentChunk.samples.map(ge),a=e.currentChunk.samples.map((t=>O(t.presentationTimestamp-t.decodeTimestamp,e.timescale))),r=new Set(t),n=new Set(i),o=new Set(s),h=new Set(a),l=2===o.size&&s[0]!==s[1],d=r.size>1,f=n.size>1,u=!l&&o.size>1,m=h.size>1||[...h].some((e=>0!==e)),p=0;return p|=1,p|=4*+l,p|=256*+d,p|=512*+f,p|=1024*+u,p|=2048*+m,N("trun",1,p,[v(e.currentChunk.samples.length),v(e.currentChunk.offset-e.currentChunk.moofOffset||0),l?v(s[0]):[],e.currentChunk.samples.map(((e,r)=>{return[d?v(t[r]):[],f?v(i[r]):[],u?v(s[r]):[],m?(n=a[r],y.setInt32(0,n,!1),[b[0],b[1],b[2],b[3]]):[]];var n}))])},Ce=(e,t)=>N("tfra",1,0,[v(e.id),v(63),v(e.finalizedChunks.length),e.finalizedChunks.map((i=>[S(O(i.startTimestamp,e.timescale)),S(i.moofOffset),v(t+1),v(1),v(1)]))]),ve=()=>N("mfro",0,0,[v(0)]),Se={avc:"avc1",hevc:"hvc1",vp9:"vp09",av1:"av01"},xe={avc:e=>e.info.decoderConfig&&I("avcC",[...new Uint8Array(e.info.decoderConfig.description)]),hevc:e=>e.info.decoderConfig&&I("hvcC",[...new Uint8Array(e.info.decoderConfig.description)]),vp9:e=>{if(!e.info.decoderConfig)return null;let t=e.info.decoderConfig;if(!t.colorSpace)throw new Error("'colorSpace' is required in the decoder config for VP9.");let i=t.codec.split("."),s=Number(i[1]),a=Number(i[2]),r=0+(Number(i[3])<<4)+Number(t.colorSpace.fullRange);return N("vpcC",1,0,[k(s),k(a),k(r),k(2),k(2),k(2),T(0)])},av1:()=>I("av1C",[129,0,0,0])},ze={aac:"mp4a",opus:"Opus"},Ee={aac:e=>{let t=new Uint8Array(e.info.decoderConfig.description);return N("esds",0,0,[v(58753152),k(32+t.byteLength),T(1),k(0),v(75530368),k(18+t.byteLength),k(64),k(21),C(0),v(130071),v(130071),v(92307584),k(t.byteLength),...t,v(109084800),k(1),k(2)])},opus:e=>{let t=3840,i=0;const s=e.info.decoderConfig?.description;if(s){if(s.byteLength<18)throw new TypeError("Invalid decoder description provided for Opus; must be at least 18 bytes long.");const e=ArrayBuffer.isView(s)?new DataView(s.buffer,s.byteOffset,s.byteLength):new DataView(s);t=e.getUint16(10,!0),i=e.getInt16(14,!0)}return I("dOps",[k(0),k(e.info.numberOfChannels),T(t),v(e.info.sampleRate),x(i),k(0)])}},Ae=(Symbol("isTarget"),class{}),Me=class extends Ae{constructor(){super(...arguments),this.buffer=null}},We=class extends Ae{constructor(e){if(super(),this.options=e,"object"!=typeof e)throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");if(e.onData){if("function"!=typeof e.onData)throw new TypeError("options.onData, when provided, must be a function.");if(e.onData.length<2)throw new TypeError("options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs.")}if(void 0!==e.chunked&&"boolean"!=typeof e.chunked)throw new TypeError("options.chunked, when provided, must be a boolean.");if(void 0!==e.chunkSize&&(!Number.isInteger(e.chunkSize)||e.chunkSize<1024))throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.")}},Oe=class extends Ae{constructor(e,t){if(super(),this.stream=e,this.options=t,!(e instanceof FileSystemWritableFileStream))throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");if(void 0!==t&&"object"!=typeof t)throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");if(t&&void 0!==t.chunkSize&&(!Number.isInteger(t.chunkSize)||t.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer")}},Be=class{constructor(){this.pos=0,n(this,d,new Uint8Array(8)),n(this,f,new DataView(r(this,d).buffer)),this.offsets=new WeakMap}seek(e){this.pos=e}writeU32(e){r(this,f).setUint32(0,e,!1),this.write(r(this,d).subarray(0,4))}writeU64(e){r(this,f).setUint32(0,Math.floor(e/2**32),!1),r(this,f).setUint32(4,e,!1),this.write(r(this,d).subarray(0,8))}writeAscii(e){for(let t=0;t<e.length;t++)r(this,f).setUint8(t%8,e.charCodeAt(t)),t%8==7&&this.write(r(this,d));e.length%8!=0&&this.write(r(this,d).subarray(0,e.length%8))}writeBox(e){if(this.offsets.set(e,this.pos),e.contents&&!e.children)this.writeBoxHeader(e,e.size??e.contents.byteLength+8),this.write(e.contents);else{let t=this.pos;if(this.writeBoxHeader(e,0),e.contents&&this.write(e.contents),e.children)for(let t of e.children)t&&this.writeBox(t);let i=this.pos,s=e.size??i-t;this.seek(t),this.writeBoxHeader(e,s),this.seek(i)}}writeBoxHeader(e,t){this.writeU32(e.largeSize?1:t),this.writeAscii(e.type),e.largeSize&&this.writeU64(t)}measureBoxHeader(e){return 8+(e.largeSize?8:0)}patchBox(e){let t=this.pos;this.seek(this.offsets.get(e)),this.writeBox(e),this.seek(t)}measureBox(e){if(e.contents&&!e.children){return this.measureBoxHeader(e)+e.contents.byteLength}{let t=this.measureBoxHeader(e);if(e.contents&&(t+=e.contents.byteLength),e.children)for(let i of e.children)i&&(t+=this.measureBox(i));return t}}};d=new WeakMap,f=new WeakMap;var Ue=class extends Be{constructor(e){super(),n(this,w),n(this,u,void 0),n(this,m,new ArrayBuffer(65536)),n(this,p,new Uint8Array(r(this,m))),n(this,c,0),o(this,u,e)}write(e){h(this,w,g).call(this,this.pos+e.byteLength),r(this,p).set(e,this.pos),this.pos+=e.byteLength,o(this,c,Math.max(r(this,c),this.pos))}finalize(){h(this,w,g).call(this,this.pos),r(this,u).buffer=r(this,m).slice(0,Math.max(r(this,c),this.pos))}};u=new WeakMap,m=new WeakMap,p=new WeakMap,c=new WeakMap,w=new WeakSet,g=function(e){let t=r(this,m).byteLength;for(;t<e;)t*=2;if(t===r(this,m).byteLength)return;let i=new ArrayBuffer(t),s=new Uint8Array(i);s.set(r(this,p),0),o(this,m,i),o(this,p,s)};var De,je,Re,Ie,Ne,Ve,Fe,Le,$e,Pe,He,_e,qe,Ge=class extends Be{constructor(e){super(),n(this,Ve),n(this,Le),n(this,Pe),n(this,_e),n(this,De,void 0),n(this,je,[]),n(this,Re,void 0),n(this,Ie,void 0),n(this,Ne,[]),o(this,De,e),o(this,Re,e.options?.chunked??!1),o(this,Ie,e.options?.chunkSize??16777216)}write(e){r(this,je).push({data:e.slice(),start:this.pos}),this.pos+=e.byteLength}flush(){if(0===r(this,je).length)return;let e=[],t=[...r(this,je)].sort(((e,t)=>e.start-t.start));e.push({start:t[0].start,size:t[0].data.byteLength});for(let i=1;i<t.length;i++){let s=e[e.length-1],a=t[i];a.start<=s.start+s.size?s.size=Math.max(s.size,a.start+a.data.byteLength-s.start):e.push({start:a.start,size:a.data.byteLength})}for(let t of e){t.data=new Uint8Array(t.size);for(let e of r(this,je))t.start<=e.start&&e.start<t.start+t.size&&t.data.set(e.data,e.start-t.start);r(this,Re)?(h(this,Ve,Fe).call(this,t.data,t.start),h(this,_e,qe).call(this)):r(this,De).options.onData?.(t.data,t.start)}r(this,je).length=0}finalize(){r(this,Re)&&h(this,_e,qe).call(this,!0)}};De=new WeakMap,je=new WeakMap,Re=new WeakMap,Ie=new WeakMap,Ne=new WeakMap,Ve=new WeakSet,Fe=function(e,t){let i=r(this,Ne).findIndex((e=>e.start<=t&&t<e.start+r(this,Ie)));-1===i&&(i=h(this,Pe,He).call(this,t));let s=r(this,Ne)[i],a=t-s.start,n=e.subarray(0,Math.min(r(this,Ie)-a,e.byteLength));s.data.set(n,a);let o={start:a,end:a+n.byteLength};if(h(this,Le,$e).call(this,s,o),0===s.written[0].start&&s.written[0].end===r(this,Ie)&&(s.shouldFlush=!0),r(this,Ne).length>2){for(let e=0;e<r(this,Ne).length-1;e++)r(this,Ne)[e].shouldFlush=!0;h(this,_e,qe).call(this)}n.byteLength<e.byteLength&&h(this,Ve,Fe).call(this,e.subarray(n.byteLength),t+n.byteLength)},Le=new WeakSet,$e=function(e,t){let i=0,s=e.written.length-1,a=-1;for(;i<=s;){let r=Math.floor(i+(s-i+1)/2);e.written[r].start<=t.start?(i=r+1,a=r):s=r-1}for(e.written.splice(a+1,0,t),(-1===a||e.written[a].end<t.start)&&a++;a<e.written.length-1&&e.written[a].end>=e.written[a+1].start;)e.written[a].end=Math.max(e.written[a].end,e.written[a+1].end),e.written.splice(a+1,1)},Pe=new WeakSet,He=function(e){let t={start:Math.floor(e/r(this,Ie))*r(this,Ie),data:new Uint8Array(r(this,Ie)),written:[],shouldFlush:!1};return r(this,Ne).push(t),r(this,Ne).sort(((e,t)=>e.start-t.start)),r(this,Ne).indexOf(t)},_e=new WeakSet,qe=function(e=!1){for(let t=0;t<r(this,Ne).length;t++){let i=r(this,Ne)[t];if(i.shouldFlush||e){for(let e of i.written)r(this,De).options.onData?.(i.data.subarray(e.start,e.end),i.start+e.start);r(this,Ne).splice(t--,1)}}};var Je,Ke,Qe,Xe,Ye,Ze,et,tt,it,st,at,rt,nt,ot,ht,lt,dt,ft,ut,mt,pt,ct,wt,gt,bt,yt,kt,Tt,Ct,vt,St,xt,zt,Et,At,Mt,Wt,Ot=class extends Ge{constructor(e){super(new We({onData:(t,i)=>e.stream.write({type:"write",data:t,position:i}),chunked:!0,chunkSize:e.options?.chunkSize}))}},Bt=1e3,Ut=["avc","hevc","vp9","av1"],Dt=["aac","opus"],jt=["strict","offset","cross-track-offset"],Rt=class{constructor(e){if(n(this,nt),n(this,ht),n(this,dt),n(this,ut),n(this,pt),n(this,wt),n(this,bt),n(this,kt),n(this,Ct),n(this,St),n(this,zt),n(this,At),n(this,Je,void 0),n(this,Ke,void 0),n(this,Qe,void 0),n(this,Xe,void 0),n(this,Ye,null),n(this,Ze,null),n(this,et,Math.floor(Date.now()/1e3)+2082844800),n(this,tt,[]),n(this,it,1),n(this,st,[]),n(this,at,[]),n(this,rt,!1),h(this,nt,ot).call(this,e),e.video=j(e.video),e.audio=j(e.audio),e.fastStart=j(e.fastStart),this.target=e.target,o(this,Je,{firstTimestampBehavior:"strict",...e}),e.target instanceof Me)o(this,Ke,new Ue(e.target));else if(e.target instanceof We)o(this,Ke,new Ge(e.target));else{if(!(e.target instanceof Oe))throw new Error(`Invalid target: ${e.target}`);o(this,Ke,new Ot(e.target))}h(this,ut,mt).call(this),h(this,ht,lt).call(this)}addVideoChunk(e,t,i,s){if(!(e instanceof EncodedVideoChunk))throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");if(t&&"object"!=typeof t)throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number.");if(void 0!==s&&!Number.isFinite(s))throw new TypeError("addVideoChunk's fourth argument (compositionTimeOffset), when provided, must be a real number.");let a=new Uint8Array(e.byteLength);e.copyTo(a),this.addVideoChunkRaw(a,e.type,i??e.timestamp,e.duration,t,s)}addVideoChunkRaw(e,t,i,s,a,n){if(!(e instanceof Uint8Array))throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==t&&"delta"!==t)throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(s)||s<0)throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&"object"!=typeof a)throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");if(void 0!==n&&!Number.isFinite(n))throw new TypeError("addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number.");if(h(this,At,Mt).call(this),!r(this,Je).video)throw new Error("No video track declared.");if("object"==typeof r(this,Je).fastStart&&r(this,Ye).samples.length===r(this,Je).fastStart.expectedVideoChunks)throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${r(this,Je).fastStart.expectedVideoChunks}).`);let o=h(this,wt,gt).call(this,r(this,Ye),e,t,i,s,a,n);if("fragmented"===r(this,Je).fastStart&&r(this,Ze)){for(;r(this,at).length>0&&r(this,at)[0].decodeTimestamp<=o.decodeTimestamp;){let e=r(this,at).shift();h(this,bt,yt).call(this,r(this,Ze),e)}o.decodeTimestamp<=r(this,Ze).lastDecodeTimestamp?h(this,bt,yt).call(this,r(this,Ye),o):r(this,st).push(o)}else h(this,bt,yt).call(this,r(this,Ye),o)}addAudioChunk(e,t,i){if(!(e instanceof EncodedAudioChunk))throw new TypeError("addAudioChunk's first argument (sample) must be of type EncodedAudioChunk.");if(t&&"object"!=typeof t)throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number.");let s=new Uint8Array(e.byteLength);e.copyTo(s),this.addAudioChunkRaw(s,e.type,i??e.timestamp,e.duration,t)}addAudioChunkRaw(e,t,i,s,a){if(!(e instanceof Uint8Array))throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==t&&"delta"!==t)throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(s)||s<0)throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&"object"!=typeof a)throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");if(h(this,At,Mt).call(this),!r(this,Je).audio)throw new Error("No audio track declared.");if("object"==typeof r(this,Je).fastStart&&r(this,Ze).samples.length===r(this,Je).fastStart.expectedAudioChunks)throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${r(this,Je).fastStart.expectedAudioChunks}).`);let n=h(this,wt,gt).call(this,r(this,Ze),e,t,i,s,a);if("fragmented"===r(this,Je).fastStart&&r(this,Ye)){for(;r(this,st).length>0&&r(this,st)[0].decodeTimestamp<=n.decodeTimestamp;){let e=r(this,st).shift();h(this,bt,yt).call(this,r(this,Ye),e)}n.decodeTimestamp<=r(this,Ye).lastDecodeTimestamp?h(this,bt,yt).call(this,r(this,Ze),n):r(this,at).push(n)}else h(this,bt,yt).call(this,r(this,Ze),n)}finalize(){if(r(this,rt))throw new Error("Cannot finalize a muxer more than once.");if("fragmented"===r(this,Je).fastStart){for(let e of r(this,st))h(this,bt,yt).call(this,r(this,Ye),e);for(let e of r(this,at))h(this,bt,yt).call(this,r(this,Ze),e);h(this,St,xt).call(this,!1)}else r(this,Ye)&&h(this,Ct,vt).call(this,r(this,Ye)),r(this,Ze)&&h(this,Ct,vt).call(this,r(this,Ze));let e=[r(this,Ye),r(this,Ze)].filter(Boolean);if("in-memory"===r(this,Je).fastStart){let t;for(let i=0;i<2;i++){let i=F(e,r(this,et)),s=r(this,Ke).measureBox(i);t=r(this,Ke).measureBox(r(this,Xe));let a=r(this,Ke).pos+s+t;for(let e of r(this,tt)){e.offset=a;for(let{data:i}of e.samples)a+=i.byteLength,t+=i.byteLength}if(a<2**32)break;t>=2**32&&(r(this,Xe).largeSize=!0)}let i=F(e,r(this,et));r(this,Ke).writeBox(i),r(this,Xe).size=t,r(this,Ke).writeBox(r(this,Xe));for(let e of r(this,tt))for(let t of e.samples)r(this,Ke).write(t.data),t.data=null}else if("fragmented"===r(this,Je).fastStart){let t=r(this,Ke).pos,i=(e=>I("mfra",null,[...e.map(Ce),ve()]))(e);r(this,Ke).writeBox(i);let s=r(this,Ke).pos-t;r(this,Ke).seek(r(this,Ke).pos-4),r(this,Ke).writeU32(s)}else{let t=r(this,Ke).offsets.get(r(this,Xe)),i=r(this,Ke).pos-t;r(this,Xe).size=i,r(this,Xe).largeSize=i>=2**32,r(this,Ke).patchBox(r(this,Xe));let s=F(e,r(this,et));if("object"==typeof r(this,Je).fastStart){r(this,Ke).seek(r(this,Qe)),r(this,Ke).writeBox(s);let e=t-r(this,Ke).pos;r(this,Ke).writeBox({type:"free",size:e})}else r(this,Ke).writeBox(s)}h(this,zt,Et).call(this),r(this,Ke).finalize(),o(this,rt,!0)}};return Je=new WeakMap,Ke=new WeakMap,Qe=new WeakMap,Xe=new WeakMap,Ye=new WeakMap,Ze=new WeakMap,et=new WeakMap,tt=new WeakMap,it=new WeakMap,st=new WeakMap,at=new WeakMap,rt=new WeakMap,nt=new WeakSet,ot=function(e){if("object"!=typeof e)throw new TypeError("The muxer requires an options object to be passed to its constructor.");if(!(e.target instanceof Ae))throw new TypeError("The target must be provided and an instance of Target.");if(e.video){if(!Ut.includes(e.video.codec))throw new TypeError(`Unsupported video codec: ${e.video.codec}`);if(!Number.isInteger(e.video.width)||e.video.width<=0)throw new TypeError(`Invalid video width: ${e.video.width}. Must be a positive integer.`);if(!Number.isInteger(e.video.height)||e.video.height<=0)throw new TypeError(`Invalid video height: ${e.video.height}. Must be a positive integer.`);const t=e.video.rotation;if("number"==typeof t&&![0,90,180,270].includes(t))throw new TypeError(`Invalid video rotation: ${t}. Has to be 0, 90, 180 or 270.`);if(Array.isArray(t)&&(9!==t.length||t.some((e=>"number"!=typeof e))))throw new TypeError(`Invalid video transformation matrix: ${t.join()}`);if(void 0!==e.video.frameRate&&(!Number.isInteger(e.video.frameRate)||e.video.frameRate<=0))throw new TypeError(`Invalid video frame rate: ${e.video.frameRate}. Must be a positive integer.`)}if(e.audio){if(!Dt.includes(e.audio.codec))throw new TypeError(`Unsupported audio codec: ${e.audio.codec}`);if(!Number.isInteger(e.audio.numberOfChannels)||e.audio.numberOfChannels<=0)throw new TypeError(`Invalid number of audio channels: ${e.audio.numberOfChannels}. Must be a positive integer.`);if(!Number.isInteger(e.audio.sampleRate)||e.audio.sampleRate<=0)throw new TypeError(`Invalid audio sample rate: ${e.audio.sampleRate}. Must be a positive integer.`)}if(e.firstTimestampBehavior&&!jt.includes(e.firstTimestampBehavior))throw new TypeError(`Invalid first timestamp behavior: ${e.firstTimestampBehavior}`);if("object"==typeof e.fastStart){if(e.video){if(void 0===e.fastStart.expectedVideoChunks)throw new TypeError("'fastStart' is an object but is missing property 'expectedVideoChunks'.");if(!Number.isInteger(e.fastStart.expectedVideoChunks)||e.fastStart.expectedVideoChunks<0)throw new TypeError("'expectedVideoChunks' must be a non-negative integer.")}if(e.audio){if(void 0===e.fastStart.expectedAudioChunks)throw new TypeError("'fastStart' is an object but is missing property 'expectedAudioChunks'.");if(!Number.isInteger(e.fastStart.expectedAudioChunks)||e.fastStart.expectedAudioChunks<0)throw new TypeError("'expectedAudioChunks' must be a non-negative integer.")}}else if(![!1,"in-memory","fragmented"].includes(e.fastStart))throw new TypeError("'fastStart' option must be false, 'in-memory', 'fragmented' or an object.");if(void 0!==e.minFragmentDuration&&(!Number.isFinite(e.minFragmentDuration)||e.minFragmentDuration<0))throw new TypeError("'minFragmentDuration' must be a non-negative number.")},ht=new WeakSet,lt=function(){var e;if(r(this,Ke).writeBox((e={holdsAvc:"avc"===r(this,Je).video?.codec,fragmented:"fragmented"===r(this,Je).fastStart}).fragmented?I("ftyp",[A("iso5"),v(512),A("iso5"),A("iso6"),A("mp41")]):I("ftyp",[A("isom"),v(512),A("isom"),e.holdsAvc?A("avc1"):[],A("mp41")])),o(this,Qe,r(this,Ke).pos),"in-memory"===r(this,Je).fastStart)o(this,Xe,V(!1));else if("fragmented"===r(this,Je).fastStart);else{if("object"==typeof r(this,Je).fastStart){let e=h(this,dt,ft).call(this);r(this,Ke).seek(r(this,Ke).pos+e)}o(this,Xe,V(!0)),r(this,Ke).writeBox(r(this,Xe))}h(this,zt,Et).call(this)},dt=new WeakSet,ft=function(){if("object"!=typeof r(this,Je).fastStart)return;let e=0,t=[r(this,Je).fastStart.expectedVideoChunks,r(this,Je).fastStart.expectedAudioChunks];for(let i of t)i&&(e+=8*Math.ceil(2/3*i),e+=4*i,e+=12*Math.ceil(2/3*i),e+=4*i,e+=8*i);return e+=4096,e},ut=new WeakSet,mt=function(){if(r(this,Je).video&&o(this,Ye,{id:1,info:{type:"video",codec:r(this,Je).video.codec,width:r(this,Je).video.width,height:r(this,Je).video.height,rotation:r(this,Je).video.rotation??0,decoderConfig:null},timescale:r(this,Je).video.frameRate??57600,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),r(this,Je).audio&&(o(this,Ze,{id:r(this,Je).video?2:1,info:{type:"audio",codec:r(this,Je).audio.codec,numberOfChannels:r(this,Je).audio.numberOfChannels,sampleRate:r(this,Je).audio.sampleRate,decoderConfig:null},timescale:r(this,Je).audio.sampleRate,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),"aac"===r(this,Je).audio.codec)){let e=h(this,pt,ct).call(this,2,r(this,Je).audio.sampleRate,r(this,Je).audio.numberOfChannels);r(this,Ze).info.decoderConfig={codec:r(this,Je).audio.codec,description:e,numberOfChannels:r(this,Je).audio.numberOfChannels,sampleRate:r(this,Je).audio.sampleRate}}},pt=new WeakSet,ct=function(e,t,i){let s=[96e3,88200,64e3,48e3,44100,32e3,24e3,22050,16e3,12e3,11025,8e3,7350].indexOf(t),a=i,r="";r+=e.toString(2).padStart(5,"0"),r+=s.toString(2).padStart(4,"0"),15===s&&(r+=t.toString(2).padStart(24,"0")),r+=a.toString(2).padStart(4,"0");let n=8*Math.ceil(r.length/8);r=r.padEnd(n,"0");let o=new Uint8Array(r.length/8);for(let e=0;e<r.length;e+=8)o[e/8]=parseInt(r.slice(e,e+8),2);return o},wt=new WeakSet,gt=function(e,t,i,s,a,r,n){let o=s/1e6,l=(s-(n??0))/1e6,d=a/1e6,f=h(this,kt,Tt).call(this,o,l,e);return o=f.presentationTimestamp,l=f.decodeTimestamp,r?.decoderConfig&&(null===e.info.decoderConfig?e.info.decoderConfig=r.decoderConfig:Object.assign(e.info.decoderConfig,r.decoderConfig)),{presentationTimestamp:o,decodeTimestamp:l,duration:d,data:t,size:t.byteLength,type:i,timescaleUnitsToNextSample:O(d,e.timescale)}},bt=new WeakSet,yt=function(e,t){"fragmented"!==r(this,Je).fastStart&&e.samples.push(t);const i=O(t.presentationTimestamp-t.decodeTimestamp,e.timescale);if(null!==e.lastTimescaleUnits){let s=O(t.decodeTimestamp,e.timescale,!1),a=Math.round(s-e.lastTimescaleUnits);if(e.lastTimescaleUnits+=a,e.lastSample.timescaleUnitsToNextSample=a,"fragmented"!==r(this,Je).fastStart){let t=M(e.timeToSampleTable);1===t.sampleCount?(t.sampleDelta=a,t.sampleCount++):t.sampleDelta===a?t.sampleCount++:(t.sampleCount--,e.timeToSampleTable.push({sampleCount:2,sampleDelta:a}));const s=M(e.compositionTimeOffsetTable);s.sampleCompositionTimeOffset===i?s.sampleCount++:e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:i})}}else e.lastTimescaleUnits=0,"fragmented"!==r(this,Je).fastStart&&(e.timeToSampleTable.push({sampleCount:1,sampleDelta:O(t.duration,e.timescale)}),e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:i}));e.lastSample=t;let s=!1;if(e.currentChunk){let i=t.presentationTimestamp-e.currentChunk.startTimestamp;if("fragmented"===r(this,Je).fastStart){let a=r(this,Ye)??r(this,Ze);const n=r(this,Je).minFragmentDuration??1;e===a&&"key"===t.type&&i>=n&&(s=!0,h(this,St,xt).call(this))}else s=i>=.5}else s=!0;s&&(e.currentChunk&&h(this,Ct,vt).call(this,e),e.currentChunk={startTimestamp:t.presentationTimestamp,samples:[]}),e.currentChunk.samples.push(t)},kt=new WeakSet,Tt=function(e,t,i){const s="strict"===r(this,Je).firstTimestampBehavior,a=-1===i.lastDecodeTimestamp;if(s&&a&&0!==t)throw new Error(`The first chunk for your media track must have a timestamp of 0 (received DTS=${t}).Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of thedocument, which is probably what you want.\n\nIf you want to offset all timestamps of a track such that the first one is zero, set firstTimestampBehavior: 'offset' in the options.\n`);if("offset"===r(this,Je).firstTimestampBehavior||"cross-track-offset"===r(this,Je).firstTimestampBehavior){let s;void 0===i.firstDecodeTimestamp&&(i.firstDecodeTimestamp=t),s="offset"===r(this,Je).firstTimestampBehavior?i.firstDecodeTimestamp:Math.min(r(this,Ye)?.firstDecodeTimestamp??1/0,r(this,Ze)?.firstDecodeTimestamp??1/0),t-=s,e-=s}if(t<i.lastDecodeTimestamp)throw new Error(`Timestamps must be monotonically increasing (DTS went from ${1e6*i.lastDecodeTimestamp} to ${1e6*t}).`);return i.lastDecodeTimestamp=t,{presentationTimestamp:e,decodeTimestamp:t}},Ct=new WeakSet,vt=function(e){if("fragmented"===r(this,Je).fastStart)throw new Error("Can't finalize individual chunks if 'fastStart' is set to 'fragmented'.");if(e.currentChunk)if(e.finalizedChunks.push(e.currentChunk),r(this,tt).push(e.currentChunk),0!==e.compactlyCodedChunkTable.length&&M(e.compactlyCodedChunkTable).samplesPerChunk===e.currentChunk.samples.length||e.compactlyCodedChunkTable.push({firstChunk:e.finalizedChunks.length,samplesPerChunk:e.currentChunk.samples.length}),"in-memory"!==r(this,Je).fastStart){e.currentChunk.offset=r(this,Ke).pos;for(let t of e.currentChunk.samples)r(this,Ke).write(t.data),t.data=null;h(this,zt,Et).call(this)}else e.currentChunk.offset=0},St=new WeakSet,xt=function(e=!0){if("fragmented"!==r(this,Je).fastStart)throw new Error("Can't finalize a fragment unless 'fastStart' is set to 'fragmented'.");let t=[r(this,Ye),r(this,Ze)].filter((e=>e&&e.currentChunk));if(0===t.length)return;let i=(s=this,a=it,{set _(e){o(s,a,e,n)},get _(){return r(s,a,l)}})._++;var s,a,n,l;if(1===i){let e=F(t,r(this,et),!0);r(this,Ke).writeBox(e)}let d=r(this,Ke).pos,f=ce(i,t);r(this,Ke).writeBox(f);{let e=V(!1),i=0;for(let e of t)for(let t of e.currentChunk.samples)i+=t.size;let s=r(this,Ke).measureBox(e)+i;s>=2**32&&(e.largeSize=!0,s=r(this,Ke).measureBox(e)+i),e.size=s,r(this,Ke).writeBox(e)}for(let e of t){e.currentChunk.offset=r(this,Ke).pos,e.currentChunk.moofOffset=d;for(let t of e.currentChunk.samples)r(this,Ke).write(t.data),t.data=null}let u=r(this,Ke).pos;r(this,Ke).seek(r(this,Ke).offsets.get(f));let m=ce(i,t);r(this,Ke).writeBox(m),r(this,Ke).seek(u);for(let e of t)e.finalizedChunks.push(e.currentChunk),r(this,tt).push(e.currentChunk),e.currentChunk=null;e&&h(this,zt,Et).call(this)},zt=new WeakSet,Et=function(){r(this,Ke)instanceof Ge&&r(this,Ke).flush()},At=new WeakSet,Mt=function(){if(r(this,rt))throw new Error("Cannot add new video or audio chunks after the file has been finalized.")},Wt=l,((a,r,n,o)=>{if(r&&"object"==typeof r||"function"==typeof r)for(let h of i(r))s.call(a,h)||h===n||e(a,h,{get:()=>r[h],enumerable:!(o=t(r,h))||o.enumerable});return a})(e({},"__esModule",{value:!0}),Wt)})();"object"==typeof module&&"object"==typeof module.exports&&Object.assign(module.exports,Mp4Muxer);
+//# sourceMappingURL=/sm/d72d5cf9845053fd379eb03c8aa0076e0f937f51c85e59b9c023ad3f33721c0b.map
+</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------------- state ---------------- */
+var QUALITIES = {
+  "1080": { name:"1080p", height:1080, bitrate:12000000, bitrateLabel:"~12 Mbps" },
+  "1440": { name:"2K",    height:1440, bitrate:18000000, bitrateLabel:"~18 Mbps" },
+  "2160": { name:"4K",    height:2160, bitrate:28000000, bitrateLabel:"~28 Mbps" }
+};
+/* Gentle presets only. The old defaults (sharpen 45, contrast 108,
+   colour 112) clipped 3–7% of all colour channels to pure white on a
+   real phone video — the blown-out "light patches" / flicker users saw.
+   Default is Auto (below), which analyses the uploaded video and stays
+   at or under these caps, so colour/brightness match the original. */
+var PRESETS = {
+  natural:{ sharpen:10, smooth:8,  contrast:100, color:100, bright:100 },
+  hd:     { sharpen:28, smooth:16, contrast:104, color:106, bright:100 },
+  ultra:  { sharpen:50, smooth:10, contrast:107, color:112, bright:101 }
+};
+var state = {
+  file:null, objectUrl:null, width:0, height:0, duration:0, fps:0,
+  quality:"2160", converting:false, cancelRequested:false,
+  outputUrl:null, outputBlob:null, outputName:"", lastResult:null,
+  previewView:"after", loadedBefore:false, loadedAfter:false, posterDataUrl:null,
+  preset:"auto", autoInfo:null, autoToken:0
+};
+/* Small inspection hook (also handy for support): last conversion facts. */
+window.__ultrascale = state;
+
+var els = {
+  dropzone:$("dropzone"), fileInput:$("fileInput"), chooseBtn:$("chooseBtn"), sampleBtn:$("sampleBtn"),
+  workspace:$("workspace"), preview:$("previewVideo"), fileName:$("fileName"),
+  replaceBtn:$("replaceBtn"), removeBtn:$("removeBtn"),
+  infoRes:$("infoRes"), infoResLabel:$("infoResLabel"), infoFps:$("infoFps"),
+  infoDur:$("infoDur"), infoSize:$("infoSize"), infoAspect:$("infoAspect"), infoType:$("infoType"),
+  qualityHint:$("qualityHint"), keepAudio:$("keepAudio"),
+  sumDims:$("sumDims"), sumFormat:$("sumFormat"), sumBitrate:$("sumBitrate"), sumEst:$("sumEst"),
+  convertBtn:$("convertBtn"), convertBtnText:$("convertBtnText"),
+  progressSection:$("progressSection"), progressPct:$("progressPct"), progressFill:$("progressFill"),
+  progressTrack:$("progressTrack"), progressTitle:$("progressTitle"), progressSub:$("progressSub"),
+  metaElapsed:$("metaElapsed"), metaRemaining:$("metaRemaining"), metaFrames:$("metaFrames"),
+  metaDims:$("metaDims"), statusLine:$("statusLine"), cancelBtn:$("cancelBtn"),
+  resultSection:$("resultSection"), beforeVideo:$("beforeVideo"), afterVideo:$("afterVideo"),
+  baBefore:$("baBefore"), baAfter:$("baAfter"), successText:$("successText"),
+  resultPoster:$("resultPoster"), playPreviewBtn:$("playPreviewBtn"), playPreviewText:$("playPreviewText"),
+  cmpResBefore:$("cmpResBefore"), cmpResAfter:$("cmpResAfter"),
+  cmpSizeBefore:$("cmpSizeBefore"), cmpSizeAfter:$("cmpSizeAfter"),
+  cmpFmtBefore:$("cmpFmtBefore"), cmpFmtAfter:$("cmpFmtAfter"),
+  cmpDurBefore:$("cmpDurBefore"), cmpDurAfter:$("cmpDurAfter"),
+  cmpFpsBefore:$("cmpFpsBefore"), cmpFpsAfter:$("cmpFpsAfter"),
+  downloadBtn:$("downloadBtn"), downloadText:$("downloadText"),
+  againBtn:$("againBtn"), newVideoBtn:$("newVideoBtn"),
+  errorBox:$("errorBox"), errorText:$("errorText"),
+  supportBanner:$("supportBanner"), supportBannerText:$("supportBannerText"),
+  enhanceCanvas:$("enhanceCanvas"), autoNote:$("autoNote")
+};
+var sliders = {
+  sharpen:{ input:$("sSharpen"), output:$("oSharpen") },
+  smooth:{ input:$("sSmooth"), output:$("oSmooth") },
+  contrast:{ input:$("sContrast"), output:$("oContrast") },
+  color:{ input:$("sColor"), output:$("oColor") },
+  bright:{ input:$("sBright"), output:$("oBright") }
+};
+
+/* ---------------- helpers ---------------- */
+function fmtBytes(n){
+  if(!isFinite(n) || n<=0) return "—";
+  var u=["B","KB","MB","GB"], i=0;
+  while(n>=1024 && i<u.length-1){ n/=1024; i++; }
+  return (i===0? n : n.toFixed(n>=100?0:1)) + " " + u[i];
+}
+function fmtTime(s){
+  if(!isFinite(s) || s<0) return "—";
+  s=Math.round(s);
+  var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  var mm=(h>0 && m<10 ? "0":"")+m, ss=(sec<10?"0":"")+sec;
+  return (h>0? h+":" : "") + mm + ":" + ss;
+}
+function resLabel(w,h){
+  if(!w||!h) return "";
+  var shortSide=Math.min(w,h);
+  if(shortSide>=2160) return "4K Ultra HD";
+  if(shortSide>=1440) return "2K Quad HD";
+  if(shortSide>=1080) return "1080p Full HD";
+  if(shortSide>=720)  return "720p HD";
+  if(shortSide>=480)  return "480p SD";
+  if(shortSide>=360)  return "360p";
+  return "Low resolution";
+}
+function aspectLabel(w,h){
+  if(!w||!h) return "—";
+  var r=w/h, known=[[16,9],[9,16],[4,3],[3,4],[1,1],[21,9],[4,5],[5,4]];
+  for(var i=0;i<known.length;i++){
+    if(Math.abs(r-known[i][0]/known[i][1])<0.02) return known[i][0]+" : "+known[i][1];
+  }
+  return r.toFixed(2)+" : 1";
+}
+function even(n){ n=Math.round(n); return n%2===0? n : n+1; }
+/* Output dimensions: match the target height, preserve aspect, even numbers
+   for the encoder. Widescreen gives exactly 1920x1080 / 2560x1440 / 3840x2160. */
+function outputDims(qualityKey){
+  var q=QUALITIES[qualityKey];
+  var aspect = (state.width && state.height) ? state.width/state.height : 16/9;
+  /* The quality number is the SHORT side: widescreen 4K is 3840×2160
+     and vertical 9:16 4K is 2160×3840 — same pixel count, shape kept. */
+  if(aspect>=1) return { w: even(q.height*aspect), h: q.height };
+  return { w: q.height, h: even(q.height/aspect) };
+}
+function showError(html){
+  els.errorText.innerHTML=html;
+  els.errorBox.classList.remove("hidden");
+  els.errorBox.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function clearError(){ els.errorBox.classList.add("hidden"); els.errorText.innerHTML=""; }
+function settings(){
+  return {
+    sharpen:+sliders.sharpen.input.value/100,
+    smooth:+sliders.smooth.input.value/100,
+    contrast:+sliders.contrast.input.value/100,
+    color:+sliders.color.input.value/100,
+    bright:+sliders.bright.input.value/100
+  };
+}
+
+/* ---------------- export format detection ---------------- */
+function pickMimeType(){
+  if(typeof MediaRecorder==="undefined") return null;
+  /* Codec-specific MP4 first (real Chrome/Android/desktop). Generic
+     "video/mp4" is deliberately after WebM: some Chromium builds claim
+     it but produce empty files because they lack an H.264 encoder. */
+  var candidates=[
+    {mime:"video/mp4;codecs=avc1.640028,mp4a.40.2", ext:"mp4", label:"MP4 (H.264 + AAC)"},
+    {mime:"video/mp4;codecs=avc1,mp4a.40.2",        ext:"mp4", label:"MP4 (H.264 + AAC)"},
+    {mime:"video/webm;codecs=vp9,opus",            ext:"webm",label:"WebM (VP9 + Opus)"},
+    {mime:"video/webm;codecs=vp8,opus",            ext:"webm",label:"WebM (VP8 + Opus)"},
+    {mime:"video/mp4",                             ext:"mp4", label:"MP4"},
+    {mime:"video/webm",                            ext:"webm",label:"WebM"}
+  ];
+  for(var i=0;i<candidates.length;i++){
+    try{ if(MediaRecorder.isTypeSupported(candidates[i].mime)) return candidates[i]; }catch(e){}
+  }
+  return null;
+}
+var exportFormat = pickMimeType();
+/* Frame-accurate offline export (WebCodecs): frames are stepped through
+   one by one and stamped with their original timestamps, so the result
+   keeps the exact input duration / fps / audio timing even when the
+   device is too slow to render 4K in real time. This replaces the old
+   play-and-record approach as the primary engine — that approach dropped
+   frames and stretched/slowed the tail whenever encoding fell behind. */
+function offlineSupported(){
+  return typeof VideoEncoder!=="undefined" && typeof VideoFrame!=="undefined" &&
+    typeof Mp4Muxer!=="undefined" && !!Mp4Muxer.Muxer;
+}
+function recorderSupported(){
+  return typeof MediaRecorder!=="undefined" &&
+    typeof HTMLCanvasElement!=="undefined" &&
+    !!HTMLCanvasElement.prototype.captureStream;
+}
+(function supportCheck(){
+  if(!offlineSupported() && (!recorderSupported() || !exportFormat)){
+    els.supportBannerText.innerHTML="<b>Your browser cannot export video.</b> Please open this page in the latest <b>Chrome</b> (Android or desktop) or Edge for the full 1080p / 2K / 4K export.";
+    els.supportBanner.classList.remove("hidden");
+  }
+})();
+
+/* ---------------- WebGL enhancement renderer ----------------
+   One shader does smooth upscale sampling + denoise blend + unsharp-mask
+   sharpening + contrast / colour / brightness, per frame on the GPU.
+   Falls back to a 2D canvas filter if WebGL is unavailable. */
+function Renderer(canvas){
+  this.canvas=canvas;
+  this.gl=null; this.ctx2d=null;
+  var gl=null;
+  try{
+    /* preserveDrawingBuffer:true — the canvas must keep holding the last
+       real frame. With false, the buffer is cleared to black after
+       compositing and canvas capture can record black frames, especially
+       at the very start/end of a conversion. */
+    gl=canvas.getContext("webgl",{preserveDrawingBuffer:true,antialias:false,alpha:false,powerPreference:"high-performance"})
+       || canvas.getContext("experimental-webgl");
+  }catch(e){ gl=null; }
+  if(gl){
+    this.gl=gl;
+    var vs="attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
+    var fs=[
+      "precision mediump float;",
+      "varying vec2 uv;",
+      "uniform sampler2D tex;",
+      "uniform vec2 texel;",
+      "uniform float sharpen;uniform float smoothAmt;",
+      "uniform float contrast;uniform float saturation;uniform float brightness;",
+      "void main(){",
+      "  vec3 c=texture2D(tex,uv).rgb;",
+      "  vec3 n=texture2D(tex,uv+vec2(0.0,texel.y)).rgb;",
+      "  vec3 s=texture2D(tex,uv-vec2(0.0,texel.y)).rgb;",
+      "  vec3 e=texture2D(tex,uv+vec2(texel.x,0.0)).rgb;",
+      "  vec3 w=texture2D(tex,uv-vec2(texel.x,0.0)).rgb;",
+      "  vec3 ne=texture2D(tex,uv+texel).rgb;",
+      "  vec3 sw=texture2D(tex,uv-texel).rgb;",
+      "  vec3 nw=texture2D(tex,uv+vec2(-texel.x,texel.y)).rgb;",
+      "  vec3 se=texture2D(tex,uv+vec2(texel.x,-texel.y)).rgb;",
+      "  vec3 blur=(n+s+e+w)*0.16+(ne+sw+nw+se)*0.09;",
+      "  vec3 base=mix(c,blur,smoothAmt*0.5);",
+      /* Luma-only unsharp at a gentle strength: RGB sharpening at the old
+         1.9x factor created white/coloured halos ("light showing on the
+         video") and amplified per-frame noise into flicker. */
+      "  float detail=dot(base-blur,vec3(0.2126,0.7152,0.0722));",
+      "  vec3 col=base+detail*sharpen*0.9;",
+      "  col=(col-0.5)*contrast+0.5;",
+      "  float luma=dot(col,vec3(0.2126,0.7152,0.0722));",
+      "  col=mix(vec3(luma),col,saturation);",
+      "  col*=brightness;",
+      /* Soft highlight knee instead of a hard clamp: values above 0.92
+         roll off smoothly toward 1.0, so bright areas can never blow
+         out into flat white patches. Same fixed curve every frame. */
+      "  vec3 hi=max(col-0.92,0.0);",
+      "  col=col-hi+0.08*(1.0-exp(-hi/0.08));",
+      "  vec3 lo=max(-col,0.0);",
+      "  col=col+lo-0.08*(1.0-exp(-lo/0.08));",
+      "  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);",
+      "}"
+    ].join("\n");
+    function shader(type,src){
+      var sh=gl.createShader(type); gl.shaderSource(sh,src); gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    }
+    var prog=gl.createProgram();
+    gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+    gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error("shader link failed");
+    gl.useProgram(prog);
+    this.prog=prog;
+    var buf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(prog,"p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    this.tex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,this.tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    this.u={};
+    var names=["tex","texel","sharpen","smoothAmt","contrast","saturation","brightness"];
+    for(var i=0;i<names.length;i++) this.u[names[i]]=gl.getUniformLocation(prog,names[i]);
+    gl.uniform1i(this.u.tex,0);
+    /* Two-pass rendering for large outputs: the 9-tap enhancement runs
+       at half resolution, then a cheap 1-tap pass upscales to full
+       2K/4K. Same output size, far less GPU heat and far fewer dropped
+       frames on phones. */
+    var copyFs="precision mediump float;varying vec2 uv;uniform sampler2D tex;void main(){gl_FragColor=vec4(texture2D(tex,uv).rgb,1.0);}";
+    var copyProg=gl.createProgram();
+    gl.attachShader(copyProg,shader(gl.VERTEX_SHADER,vs));
+    gl.attachShader(copyProg,shader(gl.FRAGMENT_SHADER,copyFs));
+    gl.linkProgram(copyProg);
+    this.copyProg=copyProg;
+    this.copyTexLoc=gl.getUniformLocation(copyProg,"tex");
+    var copyLoc=gl.getAttribLocation(copyProg,"p");
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.enableVertexAttribArray(copyLoc);
+    gl.vertexAttribPointer(copyLoc,2,gl.FLOAT,false,0,0);
+    this.fbo=gl.createFramebuffer();
+    this.midTex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,this.midTex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    this.midW=0; this.midH=0;
+  }else{
+    this.ctx2d=canvas.getContext("2d");
+  }
+}
+Renderer.prototype.resize=function(w,h){
+  if(this.canvas.width!==w) this.canvas.width=w;
+  if(this.canvas.height!==h) this.canvas.height=h;
+  if(this.gl){
+    var gl=this.gl;
+    gl.viewport(0,0,w,h);
+    var midW=w>1600? Math.round(w/2) : 0;
+    var midH=w>1600? Math.round(h/2) : 0;
+    if(midW && (midW!==this.midW || midH!==this.midH)){
+      this.midW=midW; this.midH=midH;
+      gl.bindTexture(gl.TEXTURE_2D,this.midTex);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,midW,midH,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,this.fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.midTex,0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    }else if(!midW){ this.midW=0; this.midH=0; }
+  }
+};
+Renderer.prototype.draw=function(video,st){
+  var w=this.canvas.width,h=this.canvas.height;
+  if(this.gl){
+    var gl=this.gl;
+    var twoPass=this.midW>0;
+    if(twoPass){
+      gl.bindFramebuffer(gl.FRAMEBUFFER,this.fbo);
+      gl.viewport(0,0,this.midW,this.midH);
+    }else{
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      gl.viewport(0,0,w,h);
+    }
+    gl.useProgram(this.prog);
+    gl.bindTexture(gl.TEXTURE_2D,this.tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video);
+    gl.uniform2f(this.u.texel,1/Math.max(1,video.videoWidth),1/Math.max(1,video.videoHeight));
+    gl.uniform1f(this.u.sharpen,st.sharpen);
+    gl.uniform1f(this.u.smoothAmt,st.smooth);
+    gl.uniform1f(this.u.contrast,st.contrast);
+    gl.uniform1f(this.u.saturation,st.color);
+    gl.uniform1f(this.u.brightness,st.bright);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(twoPass){
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      gl.viewport(0,0,w,h);
+      gl.useProgram(this.copyProg);
+      gl.bindTexture(gl.TEXTURE_2D,this.midTex);
+      gl.uniform1i(this.copyTexLoc,0);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+  }else if(this.ctx2d){
+    var ctx=this.ctx2d;
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality="high";
+    var blur=(st.smooth*0.8).toFixed(2);
+    ctx.filter="contrast("+st.contrast+") saturate("+st.color+") brightness("+st.bright+") blur("+blur+"px)";
+    ctx.drawImage(video,0,0,w,h);
+    ctx.filter="none";
+  }
+};
+
+Renderer.prototype.dispose=function(){
+  /* Release the (possibly 4K) GPU texture/program/context and the canvas
+     backing store so completion does not leave the phone holding a full
+     4K framebuffer alongside the exported file. */
+  if(this.gl){
+    var gl=this.gl;
+    try{ gl.deleteTexture(this.tex); }catch(e){}
+    try{ gl.deleteTexture(this.midTex); }catch(e){}
+    try{ gl.deleteFramebuffer(this.fbo); }catch(e){}
+    try{ gl.deleteProgram(this.prog); }catch(e){}
+    try{ gl.deleteProgram(this.copyProg); }catch(e){}
+    try{ var ext=gl.getExtension("WEBGL_lose_context"); if(ext) ext.loseContext(); }catch(e){}
+    this.gl=null;
+  }
+  this.ctx2d=null;
+  try{ this.canvas.width=1; this.canvas.height=1; }catch(e){}
+};
+/* Small poster from the final canvas frame (downscaled, cheap) so the
+   result can be shown without decoding the full 4K file. */
+function capturePoster(canvas){
+  var scale=Math.min(1,640/Math.max(1,canvas.width));
+  var w=Math.max(2,Math.round(canvas.width*scale));
+  var h=Math.max(2,Math.round(canvas.height*scale));
+  var c=document.createElement("canvas"); c.width=w; c.height=h;
+  c.getContext("2d").drawImage(canvas,0,0,w,h);
+  var url=c.toDataURL("image/jpeg",0.82);
+  c.width=1; c.height=1;
+  return url;
+}
+
+/* ---------------- UI refresh ---------------- */
+function refreshQualityUI(){
+  var cards=document.querySelectorAll(".q-card");
+  for(var i=0;i<cards.length;i++){
+    var key=cards[i].getAttribute("data-quality");
+    cards[i].setAttribute("aria-pressed", key===state.quality ? "true":"false");
+    var d=outputDims(key);
+    cards[i].querySelector("[data-dims]").textContent=d.w+" × "+d.h;
+  }
+  var q=QUALITIES[state.quality], dims=outputDims(state.quality);
+  els.sumDims.textContent=dims.w+" × "+dims.h+" ("+q.name+")";
+  els.sumFormat.textContent=offlineSupported() ? "MP4 (H.264 + AAC/Opus audio) · .mp4 — frame-accurate, exact timing" : (exportFormat ? exportFormat.label+" · ."+exportFormat.ext+" — real-time fallback" : "Not supported in this browser");
+  els.sumBitrate.textContent=q.bitrateLabel+" video"+(els.keepAudio.checked?" + 192 kbps audio":"");
+  if(state.duration>0){
+    var est=(q.bitrate+(els.keepAudio.checked?192000:0))*state.duration/8;
+    els.sumEst.textContent="≈ "+fmtBytes(est);
+  }else els.sumEst.textContent="—";
+  els.convertBtnText.textContent="Convert to "+q.name;
+  var hint="";
+  if(state.width && state.height){
+    var srcShort=Math.min(state.width,state.height);
+    if(q.height<=srcShort){
+      hint="Your original is already "+resLabel(state.width,state.height)+" ("+state.width+" × "+state.height+"). Converting to "+q.name+" will keep or reduce the size while applying enhancement — pick a higher quality to upscale.";
+    }else if(state.quality==="2160" && state.duration>180){
+      hint="Heads-up: 4K conversion of a "+fmtTime(state.duration)+" video is heavy and the file will be large. On a phone, 2K or 1080p is safer for long videos.";
+    }else{
+      hint="Your "+state.width+" × "+state.height+" video will become "+dims.w+" × "+dims.h+" — same shape, higher resolution, enhanced picture.";
+    }
+  }
+  els.qualityHint.textContent=hint;
+}
+function applySettings(p){
+  sliders.sharpen.input.value=p.sharpen;
+  sliders.smooth.input.value=p.smooth;
+  sliders.contrast.input.value=p.contrast;
+  sliders.color.input.value=p.color;
+  sliders.bright.input.value=p.bright;
+  syncSliderOutputs();
+  drawEnhancePreview();
+}
+function setPreset(name){
+  state.preset=name;
+  var btns=document.querySelectorAll(".preset-btn");
+  for(var i=0;i<btns.length;i++){
+    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-preset")===name ? "true":"false");
+  }
+  if(name==="auto"){ applyAuto(); return; }
+  if(PRESETS[name]) applySettings(PRESETS[name]);
+}
+
+/* ---------------- Auto enhancement ----------------
+   Analyses the uploaded video (resolution, average brightness,
+   already-clipped highlights, colour saturation) from three sampled
+   frames, then picks SAFE enhancement parameters in code. Hard caps
+   (sharpen ≤25, contrast ≤103, colour ≤104, brightness 98–103) plus
+   highlight protection mean Auto can never create the blown-out
+   light patches / flicker the old strong default caused. The chosen
+   values are fixed for the whole conversion — identical every frame,
+   never adapted per frame — so brightness cannot jump frame to frame. */
+function autoParams(info){
+  var shortSide=Math.min(state.width||720,state.height||720);
+  var sharpen, smooth;
+  if(shortSide<=480){ sharpen=22; smooth=18; }
+  else if(shortSide<=720){ sharpen=18; smooth=14; }
+  else if(shortSide<=1080){ sharpen=12; smooth=8; }
+  else { sharpen=8; smooth=5; }
+  /* Bigger upscale jump needs slightly more sharpening, smaller less. */
+  var target=+state.quality||2160;
+  var factor=target/Math.max(1,shortSide);
+  if(factor>=2.5) sharpen+=4;
+  else if(factor>=1.8) sharpen+=2;
+  else if(factor<=1.2) sharpen-=4;
+  var contrast=101, color=102, bright=100;
+  if(info){
+    if(info.meanLuma<80){ bright=103; contrast=102; }
+    else if(info.meanLuma<105){ bright=101; }
+    else if(info.meanLuma>175){ bright=98; contrast=100; }
+    if(info.meanSat<0.16) color=104;
+    else if(info.meanSat>0.38) color=100;
+    /* Highlights already clipping in the original: protect them —
+       no contrast/colour/brightness lift, sharpening halved. */
+    if(info.clipPct>2){
+      contrast=100; color=100; bright=100;
+      sharpen=Math.round(sharpen/2);
+    }
+  }
+  function cap(v,lo,hi){ return Math.max(lo,Math.min(hi,Math.round(v))); }
+  return {
+    sharpen:cap(sharpen,6,25), smooth:cap(smooth,0,20),
+    contrast:cap(contrast,100,103), color:cap(color,100,104),
+    bright:cap(bright,98,103)
+  };
+}
+function applyAuto(){
+  var p=autoParams(state.autoInfo);
+  applySettings(p);
+  if(els.autoNote){
+    if(state.autoInfo && state.width){
+      els.autoNote.textContent="Auto set for your "+state.width+" × "+state.height+
+        " video (average brightness "+Math.round(state.autoInfo.meanLuma)+"/255"+
+        (state.autoInfo.clipPct>2?", bright highlights protected":"")+
+        "): sharpen "+p.sharpen+", denoise "+p.smooth+", contrast "+p.contrast+
+        ", colour "+p.color+", brightness "+p.bright+
+        " — gentle and fixed for every frame, so colours stay true with no light patches or flicker.";
+    }else{
+      els.autoNote.textContent="Auto will analyse your video as soon as it loads and set safe enhancement automatically.";
+    }
+  }
+}
+/* Sample frames at 25% / 50% / 75% on a throwaway clone of the video
+   (the visible preview is never seeked), measure them on a tiny canvas,
+   then apply Auto. Falls back to resolution-only Auto on any failure. */
+function analyseForAuto(){
+  var token=++state.autoToken;
+  state.autoInfo=null;
+  if(state.preset==="auto") applyAuto();
+  if(!state.objectUrl || !state.width) return;
+  var url=state.objectUrl;
+  var v=document.createElement("video");
+  v.muted=true; v.playsInline=true; v.preload="auto"; v.src=url;
+  var dur=state.duration||0;
+  var points=dur>2? [dur*0.25,dur*0.5,dur*0.75] : [0];
+  var sums={luma:0,sat:0,clip:0,n:0};
+  var idx=0;
+  function cleanup(){ try{ v.removeAttribute("src"); v.load(); }catch(e){} }
+  function finish(){
+    cleanup();
+    if(token!==state.autoToken || url!==state.objectUrl) return;
+    if(sums.n>0){
+      state.autoInfo={
+        meanLuma:sums.luma/sums.n,
+        meanSat:sums.sat/sums.n,
+        clipPct:sums.clip/sums.n*100
+      };
+    }
+    if(state.preset==="auto") applyAuto();
+  }
+  function sample(){
+    try{
+      var w=96, h=Math.max(2,Math.round(96*(v.videoHeight||9)/(v.videoWidth||16)));
+      var c=document.createElement("canvas"); c.width=w; c.height=h;
+      var ctx=c.getContext("2d",{willReadFrequently:true});
+      ctx.drawImage(v,0,0,w,h);
+      var d=ctx.getImageData(0,0,w,h).data;
+      for(var i=0;i<d.length;i+=16){ /* every 4th pixel */
+        var r=d[i],g=d[i+1],b=d[i+2];
+        sums.luma+=0.2126*r+0.7152*g+0.0722*b;
+        var mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+        sums.sat+=mx>0? (mx-mn)/mx : 0;
+        if(r>=254||g>=254||b>=254) sums.clip++;
+        sums.n++;
+      }
+      c.width=1; c.height=1;
+    }catch(e){ /* tainted/unreadable frame: keep what we have */ }
+    idx++;
+    if(idx<points.length) seekNext(); else finish();
+  }
+  function seekNext(){
+    var done=false;
+    var go=function(){ if(!done){ done=true; sample(); } };
+    v.addEventListener("seeked",go,{once:true});
+    try{ v.currentTime=points[idx]; }catch(e){ go(); }
+    setTimeout(go,2500);
+  }
+  v.addEventListener("loadedmetadata",function(){
+    if(!dur && isFinite(v.duration)) dur=v.duration;
+    if(dur>2) points=[dur*0.25,dur*0.5,dur*0.75];
+    seekNext();
+  },{once:true});
+  v.addEventListener("error",finish,{once:true});
+  setTimeout(function(){ if(token===state.autoToken && !state.autoInfo) finish(); },9000);
+}
+function syncSliderOutputs(){
+  for(var k in sliders) sliders[k].output.textContent=sliders[k].input.value;
+}
+
+/* ---------------- enhancement preview ---------------- */
+var previewRenderer=null, previewRaf=0;
+function drawEnhancePreview(){
+  if(!state.file || !els.preview.videoWidth) return;
+  try{
+    if(!previewRenderer) previewRenderer=new Renderer(els.enhanceCanvas);
+    var aspect=els.preview.videoWidth/els.preview.videoHeight;
+    var w=640, h=even(Math.round(w/aspect));
+    if(h>640){ h=640; w=even(Math.round(h*aspect)); }
+    previewRenderer.resize(w,h);
+    els.enhanceCanvas.style.aspectRatio=w+" / "+h;
+    previewRenderer.draw(els.preview,settings());
+  }catch(e){ /* preview is best-effort; conversion reports its own errors */ }
+}
+function previewLoop(){
+  cancelAnimationFrame(previewRaf);
+  var tick=function(){
+    if(els.preview.paused || els.preview.ended) return;
+    drawEnhancePreview();
+    previewRaf=requestAnimationFrame(tick);
+  };
+  previewRaf=requestAnimationFrame(tick);
+}
+els.preview.addEventListener("play",previewLoop);
+els.preview.addEventListener("seeked",drawEnhancePreview);
+els.preview.addEventListener("loadeddata",drawEnhancePreview);
+
+/* Browser-recorded WebM often reports duration=Infinity until a seek
+   forces the browser to compute it. Resolve the real duration, then
+   return to the start. */
+function resolveDuration(video){
+  return new Promise(function(resolve){
+    if(isFinite(video.duration) && video.duration>0){ resolve(video.duration); return; }
+    var done=false;
+    function finish(d){
+      if(done) return; done=true;
+      var dur=isFinite(d)&&d>0? d : 0;
+      /* The 1e7 seek leaves the playhead at the very end. Rewind and
+         WAIT for that seek to land before resolving — otherwise a
+         conversion can start at the end position and finish instantly
+         with a near-empty, black-tailed file. */
+      if(video.currentTime>0.1){
+        var settled=false;
+        var go=function(){ if(!settled){ settled=true; resolve(dur); } };
+        video.addEventListener("seeked",go,{once:true});
+        try{ video.currentTime=0; }catch(e){ go(); }
+        setTimeout(go,1200);
+      }else resolve(dur);
+    }
+    function onSeeked(){
+      var d=video.duration;
+      video.removeEventListener("seeked",onSeeked);
+      finish(d);
+    }
+    video.addEventListener("seeked",onSeeked);
+    try{ video.currentTime=1e7; }catch(e){ finish(0); }
+    setTimeout(function(){ video.removeEventListener("seeked",onSeeked); finish(video.duration); },2500);
+  });
+}
+
+/* ---------------- frame-rate detection ---------------- */
+function detectFps(video,done,isRetry){
+  if(!("requestVideoFrameCallback" in HTMLVideoElement.prototype)){
+    if(!isRetry && video.getVideoPlaybackQuality){ detectFpsQuality(video,done); }
+    else done(0);
+    return;
+  }
+  var frames=0, firstTime=null, lastTime=null, finished=false;
+  var wasMuted=video.muted;
+  function finish(){
+    if(finished) return; finished=true;
+    try{ video.pause(); video.currentTime=0; }catch(e){}
+    video.muted=wasMuted;
+    var fps=0;
+    if(frames>4 && lastTime>firstTime){
+      var raw=(frames-1)/(lastTime-firstTime);
+      var common=[12,15,24,25,30,48,50,60,120];
+      fps=Math.round(raw);
+      for(var i=0;i<common.length;i++){
+        if(Math.abs(raw-common[i])<1.6){ fps=common[i]; break; }
+      }
+    }
+    if(!fps && !isRetry && video.getVideoPlaybackQuality){ detectFpsQuality(video,done); return; }
+    done(fps);
+  }
+  function cb(now,meta){
+    if(finished) return;
+    if(firstTime===null) firstTime=meta.mediaTime;
+    lastTime=meta.mediaTime; frames++;
+    if(meta.mediaTime-firstTime>=0.9 || frames>=90){ finish(); return; }
+    video.requestVideoFrameCallback(cb);
+  }
+  video.muted=true;
+  var p=video.play();
+  if(p && p.catch) p.catch(function(){ finish(); });
+  video.requestVideoFrameCallback(cb);
+  setTimeout(finish,2200);
+}
+
+function detectFpsQuality(video,done){
+  var wasMuted=video.muted;
+  video.muted=true;
+  try{ video.currentTime=0; }catch(e){}
+  var p=video.play();
+  if(p && p.catch) p.catch(function(){});
+  setTimeout(function(){
+    var q1=video.getVideoPlaybackQuality(), t1=video.currentTime;
+    setTimeout(function(){
+      var q2=video.getVideoPlaybackQuality(), t2=video.currentTime;
+      try{ video.pause(); video.currentTime=0; }catch(e){}
+      video.muted=wasMuted;
+      var fps=0;
+      if(t2>t1 && q2.totalVideoFrames>q1.totalVideoFrames){
+        var raw=(q2.totalVideoFrames-q1.totalVideoFrames)/(t2-t1);
+        var common=[12,15,24,25,30,48,50,60,120];
+        fps=Math.round(raw);
+        for(var i=0;i<common.length;i++) if(Math.abs(raw-common[i])<1.6){ fps=common[i]; break; }
+      }
+      done(fps);
+    },1000);
+  },150);
+}
+
+/* ---------------- file handling ---------------- */
+function resetResult(){
+  els.resultSection.classList.add("hidden");
+  if(state.outputUrl){ URL.revokeObjectURL(state.outputUrl); state.outputUrl=null; }
+  state.outputBlob=null; state.lastResult=null;
+  state.loadedBefore=false; state.loadedAfter=false; state.posterDataUrl=null;
+  [els.afterVideo,els.beforeVideo].forEach(function(v){
+    try{ v.pause(); }catch(e){}
+    v.loop=false;
+    v.removeAttribute("src"); v.load();
+    v.classList.add("hidden");
+  });
+  els.resultPoster.removeAttribute("src");
+  els.resultPoster.classList.add("hidden");
+  els.playPreviewBtn.classList.add("hidden");
+}
+function handleFile(file){
+  clearError();
+  if(state.converting){ showError("<b>Conversion in progress.</b> Cancel it first, then choose another video."); return; }
+  if(!file) return;
+  var looksVideo = (file.type && file.type.indexOf("video/")===0) ||
+    /\.(mp4|webm|mov|m4v|mkv|avi|3gp)$/i.test(file.name||"");
+  if(!looksVideo){
+    showError("<b>That file is not a video.</b> Please choose an MP4, WebM or MOV video file.");
+    return;
+  }
+  if(!file.size){
+    showError("<b>That file is empty (0 bytes).</b> Please choose a different video file.");
+    return;
+  }
+  resetResult();
+  if(state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+  state.file=file;
+  state.objectUrl=URL.createObjectURL(file);
+  state.width=0; state.height=0; state.duration=0; state.fps=0;
+  els.fileName.textContent=file.name||"video";
+  els.infoRes.textContent="Reading…"; els.infoResLabel.textContent="";
+  els.infoFps.textContent="Detecting…"; els.infoDur.textContent="—";
+  els.infoSize.textContent=fmtBytes(file.size);
+  els.infoAspect.textContent="—";
+  els.infoType.textContent=(file.type||"video").split(";")[0].replace("video/","").toUpperCase();
+  els.workspace.classList.remove("hidden");
+  els.preview.src=state.objectUrl;
+  els.preview.load();
+  refreshQualityUI();
+  els.workspace.scrollIntoView({behavior:"smooth",block:"start"});
+}
+els.preview.addEventListener("loadedmetadata",function(){
+  if(!state.file) return;
+  state.width=els.preview.videoWidth; state.height=els.preview.videoHeight;
+  state.duration=isFinite(els.preview.duration)?els.preview.duration:0;
+  if(!state.width){
+    showError("<b>Your browser cannot play this video.</b> The format may not be supported here (for example some MKV/AVI files). Try an MP4 or WebM file, or open this page in Chrome.");
+    return;
+  }
+  els.infoRes.textContent=state.width+" × "+state.height;
+  els.infoResLabel.textContent=resLabel(state.width,state.height);
+  els.infoDur.textContent=state.duration? fmtTime(state.duration) : "Reading…";
+  els.infoAspect.textContent=aspectLabel(state.width,state.height);
+  refreshQualityUI();
+  drawEnhancePreview();
+  /* Every new upload starts on Auto: analyse this video and set safe
+     enhancement automatically (user can still change it after). */
+  setPreset("auto");
+  analyseForAuto();
+  resolveDuration(els.preview).then(function(d){
+    if(d){ state.duration=d; els.infoDur.textContent=fmtTime(d); refreshQualityUI(); }
+    else els.infoDur.textContent="—";
+    detectFps(els.preview,function(fps){
+      state.fps=fps;
+      els.infoFps.textContent=fps? fps+" fps" : "Not detected";
+      drawEnhancePreview();
+    });
+  });
+  if(state.file.size>600*1024*1024){
+    showError("<b>Very large file ("+fmtBytes(state.file.size)+").</b> It can still convert, but 4K will be slow and produce a huge file. A shorter clip, or 1080p/2K output, is recommended on phones.");
+  }
+});
+els.preview.addEventListener("error",function(){
+  if(state.file) showError("<b>Your browser cannot play this video.</b> Try an MP4 or WebM file, or open this page in the latest Chrome.");
+});
+
+els.chooseBtn.addEventListener("click",function(){ els.fileInput.click(); });
+els.replaceBtn.addEventListener("click",function(){ els.fileInput.click(); });
+els.fileInput.addEventListener("change",function(){
+  if(els.fileInput.files && els.fileInput.files[0]) handleFile(els.fileInput.files[0]);
+  els.fileInput.value="";
+});
+["dragenter","dragover"].forEach(function(ev){
+  els.dropzone.addEventListener(ev,function(e){ e.preventDefault(); els.dropzone.classList.add("drag"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  els.dropzone.addEventListener(ev,function(e){ e.preventDefault(); els.dropzone.classList.remove("drag"); });
+});
+els.dropzone.addEventListener("drop",function(e){
+  var f=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) handleFile(f);
+});
+document.addEventListener("dragover",function(e){ e.preventDefault(); });
+document.addEventListener("drop",function(e){ e.preventDefault(); });
+els.removeBtn.addEventListener("click",function(){
+  if(state.converting) return;
+  resetResult();
+  els.preview.pause(); els.preview.removeAttribute("src"); els.preview.load();
+  if(state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+  state.file=null; state.objectUrl=null; state.width=0; state.height=0; state.duration=0; state.fps=0;
+  els.workspace.classList.add("hidden");
+  refreshQualityUI();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* quality + preset + slider wiring */
+document.querySelectorAll(".q-card").forEach(function(card){
+  card.addEventListener("click",function(){
+    if(state.converting) return;
+    state.quality=card.getAttribute("data-quality");
+    refreshQualityUI();
+    if(state.preset==="auto") applyAuto(); /* upscale factor changed */
+  });
+});
+document.querySelectorAll(".preset-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var name=btn.getAttribute("data-preset");
+    if(name!=="custom") setPreset(name);
+  });
+});
+for(var k in sliders){
+  (function(key){
+    sliders[key].input.addEventListener("input",function(){
+      syncSliderOutputs();
+      setPreset("custom");
+      drawEnhancePreview();
+    });
+  })(k);
+}
+els.keepAudio.addEventListener("change",refreshQualityUI);
+
+/* ---------------- sample clip generator ----------------
+   Creates a real 3-second 720p test video in the browser so anyone can
+   try the full upscale flow without a file at hand. */
+els.sampleBtn.addEventListener("click",function(){
+  if(state.converting) return;
+  if(!recorderSupported() || !exportFormat){
+    showError("<b>Your browser cannot record video.</b> Please use the latest Chrome to try the sample and the upscaler.");
+    return;
+  }
+  clearError();
+  els.sampleBtn.disabled=true;
+  var oldText=els.sampleBtn.textContent;
+  els.sampleBtn.textContent="Creating sample…";
+  var canvas=document.createElement("canvas");
+  canvas.width=1280; canvas.height=720;
+  var ctx=canvas.getContext("2d");
+  var stream=canvas.captureStream(0);
+  var sampleTrack=stream.getVideoTracks()[0];
+  var rec;
+  try{ rec=new MediaRecorder(stream,{mimeType:exportFormat.mime,videoBitsPerSecond:6000000}); }
+  catch(e){ rec=new MediaRecorder(stream); }
+  var chunks=[];
+  rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+  rec.onstop=function(){
+    els.sampleBtn.disabled=false;
+    els.sampleBtn.textContent=oldText;
+    var blob=new Blob(chunks,{type:exportFormat.mime});
+    if(blob.size<1024){
+      /* Encoder claimed support but produced nothing: switch this
+         session to WebM and regenerate the sample once. */
+      var fallbacks=[
+        {mime:"video/webm;codecs=vp9,opus",ext:"webm",label:"WebM (VP9 + Opus)"},
+        {mime:"video/webm;codecs=vp8,opus",ext:"webm",label:"WebM (VP8 + Opus)"},
+        {mime:"video/webm",ext:"webm",label:"WebM"}
+      ];
+      for(var i=0;i<fallbacks.length;i++){
+        if(fallbacks[i].mime!==exportFormat.mime && MediaRecorder.isTypeSupported(fallbacks[i].mime)){
+          exportFormat=fallbacks[i];
+          refreshQualityUI();
+          els.sampleBtn.click();
+          return;
+        }
+      }
+      showError("<b>Could not create the sample clip in this browser.</b> Please upload your own video instead, or use the latest Chrome.");
+      return;
+    }
+    var name="sample-720p."+exportFormat.ext;
+    var file;
+    try{ file=new File([blob],name,{type:exportFormat.mime}); }
+    catch(e){ file=blob; file.name=name; }
+    handleFile(file);
+  };
+  var start=performance.now(), DURATION=3000;
+  function frame(now){
+    var t=(now-start)/1000, p=Math.min(1,t/3);
+    var grad=ctx.createLinearGradient(0,0,1280,720);
+    grad.addColorStop(0,"#0b2a4a"); grad.addColorStop(0.55,"#0e5e46"); grad.addColorStop(1,"#7a4a08");
+    ctx.fillStyle=grad; ctx.fillRect(0,0,1280,720);
+    for(var i=0;i<7;i++){
+      var x=((t*140)+(i*210))%1500-110;
+      var y=150+((i*83)%380)+Math.sin(t*2+i)*36;
+      ctx.beginPath();
+      ctx.fillStyle="hsla("+((i*47+t*40)%360)+",85%,62%,0.85)";
+      ctx.arc(x,y,44+(i%3)*22,0,Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    ctx.font="800 92px system-ui, sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText("720p SAMPLE",640,330);
+    ctx.font="600 40px system-ui, sans-serif";
+    ctx.fillText("Upscale me to 1080p · 2K · 4K",640,402);
+    ctx.fillStyle="rgba(255,255,255,0.35)";
+    ctx.fillRect(240,620,800,14);
+    ctx.fillStyle="#2ee6a8";
+    ctx.fillRect(240,620,800*p,14);
+    if(sampleTrack && sampleTrack.requestFrame){ try{ sampleTrack.requestFrame(); }catch(e){} }
+  }
+  var stopped=false;
+  function stopSample(){
+    if(stopped) return; stopped=true;
+    clearInterval(timer);
+    frame(performance.now());
+    if(rec.state!=="inactive") rec.stop();
+  }
+  rec.start(200);
+  frame(performance.now());
+  var timer=setInterval(function(){ frame(performance.now()); },33);
+  setTimeout(stopSample,DURATION+150);
+});
+
+/* ---------------- conversion engine ---------------- */
+function setControlsEnabled(enabled){
+  els.convertBtn.disabled=!enabled;
+  els.replaceBtn.disabled=!enabled;
+  els.removeBtn.disabled=!enabled;
+  els.chooseBtn.disabled=!enabled;
+  els.sampleBtn.disabled=!enabled;
+  els.keepAudio.disabled=!enabled;
+  document.querySelectorAll(".q-card,.preset-btn").forEach(function(b){
+    if(b.getAttribute("data-preset")==="custom") return;
+    b.disabled=!enabled;
+  });
+  for(var k in sliders) sliders[k].input.disabled=!enabled;
+}
+function updateProgress(pct,elapsed,remaining,frames,dims,status){
+  pct=Math.max(0,Math.min(100,pct));
+  els.progressPct.textContent=Math.floor(pct)+"%";
+  els.progressFill.style.width=pct+"%";
+  els.progressTrack.setAttribute("aria-valuenow",String(Math.floor(pct)));
+  els.metaElapsed.textContent=fmtTime(elapsed);
+  els.metaRemaining.textContent=remaining===null? "—" : fmtTime(remaining);
+  els.metaFrames.textContent=frames.toLocaleString();
+  if(dims) els.metaDims.textContent=dims.w+" × "+dims.h;
+  if(status) els.statusLine.textContent=status;
+}
+
+els.cancelBtn.addEventListener("click",function(){
+  if(state.converting){
+    state.cancelRequested=true;
+    els.statusLine.textContent="Cancelling…";
+  }
+});
+
+els.convertBtn.addEventListener("click",function(){
+  if(state.converting) return;
+  clearError();
+  if(!state.file || !state.width){
+    showError("<b>Choose a video first.</b> Upload a clip above, then pick 1080p, 2K or 4K and convert.");
+    return;
+  }
+  if(!offlineSupported() && (!recorderSupported() || !exportFormat)){
+    showError("<b>Your browser cannot export video.</b> Please open this page in the latest Chrome (Android or desktop) or Edge, then try again.");
+    return;
+  }
+  convert().catch(function(err){
+    finishConversionUI();
+    if(state.cancelRequested){
+      els.statusLine.textContent="Conversion cancelled. Your original video is unchanged.";
+      return;
+    }
+    var q=QUALITIES[state.quality];
+    var advice = state.quality!=="1080"
+      ? " This device may be too weak for "+q.name+" — please try <b>1080p</b> instead, use a shorter clip, close other apps, and keep the screen on."
+      : " Please try a shorter clip, close other apps, keep the screen on, and use the latest Chrome.";
+    showError("<b>Conversion failed.</b> "+(err && err.message ? err.message : "Something went wrong while encoding.")+advice);
+    els.statusLine.textContent="Conversion failed — see the message above.";
+  });
+});
+
+function finishConversionUI(){
+  state.converting=false;
+  setControlsEnabled(true);
+  els.cancelBtn.disabled=true;
+}
+
+
+function sleepMs(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function seekVideoTo(src,t){
+  return new Promise(function(resolve){
+    if(Math.abs(src.currentTime-t)<0.0005 && src.readyState>=2){ resolve(); return; }
+    var done=false;
+    function finish(){ if(!done){ done=true; src.removeEventListener("seeked",finish); resolve(); } }
+    src.addEventListener("seeked",finish);
+    try{ src.currentTime=t; }catch(e){ finish(); return; }
+    setTimeout(finish,3000);
+  });
+}
+function waitFramePresented(src){
+  if(!("requestVideoFrameCallback" in HTMLVideoElement.prototype)) return sleepMs(0);
+  return new Promise(function(resolve){
+    var done=false;
+    function finish(){ if(!done){ done=true; resolve(); } }
+    try{ src.requestVideoFrameCallback(function(){ finish(); }); }catch(e){ finish(); return; }
+    setTimeout(finish,40);
+  });
+}
+
+async function convert(){
+  if(offlineSupported()){
+    try{ await convertOffline(); return; }
+    catch(err){
+      if(state.cancelRequested) throw err;
+      /* Only fall back before any frame was encoded (encoder/config
+         unsupported). A mid-conversion failure is reported honestly
+         instead of silently producing a real-time recording. */
+      if(!(err && err.offlineUnavailable)) throw err;
+      finishConversionUI();
+    }
+  }
+  await convertRealtime();
+}
+
+
+/* ---- Minimal MP4 demuxer for sequential WebCodecs decoding ----
+   Seeking to every frame makes the decoder re-decode from the nearest
+   keyframe again and again (very slow on long videos). For MP4/MOV
+   files we instead read the sample table and feed each compressed
+   frame to VideoDecoder exactly once, in order. Anything we cannot
+   parse falls back to the seek-stepping path. */
+function mp4Boxes(dv,start,end){
+  var out=[],off=start;
+  while(off+8<=end){
+    var size=dv.getUint32(off),type="";
+    for(var i=0;i<4;i++) type+=String.fromCharCode(dv.getUint8(off+4+i));
+    var header=8;
+    if(size===1){ size=Number(dv.getBigUint64(off+8)); header=16; }
+    else if(size===0){ size=end-off; }
+    if(size<8 || off+size>end+8) break;
+    out.push({type:type,start:off,size:size,header:header});
+    off+=size;
+  }
+  return out;
+}
+function findBox(dv,start,end,type){
+  var boxes=mp4Boxes(dv,start,end);
+  for(var i=0;i<boxes.length;i++) if(boxes[i].type===type) return boxes[i];
+  return null;
+}
+async function tryDemuxMp4(buffer){
+  try{
+    if(typeof VideoDecoder==="undefined" || typeof EncodedVideoChunk==="undefined") return null;
+    var dv=new DataView(buffer);
+    var moov=findBox(dv,0,buffer.byteLength,"moov");
+    if(!moov) return null;
+    var traks=mp4Boxes(dv,moov.start+moov.header,moov.start+moov.size).filter(function(b){return b.type==="trak";});
+    for(var ti=0;ti<traks.length;ti++){
+      var trak=traks[ti];
+      var mdia=findBox(dv,trak.start+trak.header,trak.start+trak.size,"mdia");
+      if(!mdia) continue;
+      var hdlr=findBox(dv,mdia.start+mdia.header,mdia.start+mdia.size,"hdlr");
+      if(!hdlr) continue;
+      var handler="";
+      for(var hi=0;hi<4;hi++) handler+=String.fromCharCode(dv.getUint8(hdlr.start+hdlr.header+8+hi));
+      if(handler!=="vide") continue;
+      var mdhd=findBox(dv,mdia.start+mdia.header,mdia.start+mdia.size,"mdhd");
+      if(!mdhd) return null;
+      var mdVer=dv.getUint8(mdhd.start+mdhd.header);
+      var timescale=dv.getUint32(mdhd.start+mdhd.header+(mdVer===1?20:12));
+      if(!timescale) return null;
+      var minf=findBox(dv,mdia.start+mdia.header,mdia.start+mdia.size,"minf");
+      if(!minf) return null;
+      var stbl=findBox(dv,minf.start+minf.header,minf.start+minf.size,"stbl");
+      if(!stbl) return null;
+      function child(type){ return findBox(dv,stbl.start+stbl.header,stbl.start+stbl.size,type); }
+      var stsd=child("stsd"),stts=child("stts"),ctts=child("ctts"),stsc=child("stsc"),
+          stsz=child("stsz"),stco=child("stco")||child("co64"),stss=child("stss");
+      if(!stsd||!stts||!stsc||!stsz||!stco) return null;
+      /* sample entry */
+      var entryStart=stsd.start+stsd.header+8;
+      var entrySize=dv.getUint32(entryStart);
+      var entryType="";
+      for(var ei=0;ei<4;ei++) entryType+=String.fromCharCode(dv.getUint8(entryStart+4+ei));
+      if(entryType!=="avc1") return null; /* HEVC etc: seek fallback */
+      var codedW=dv.getUint16(entryStart+32),codedH=dv.getUint16(entryStart+34);
+      var avcC=findBox(dv,entryStart+86,entryStart+entrySize,"avcC");
+      if(!avcC) return null;
+      var desc=new Uint8Array(buffer,avcC.start+avcC.header,avcC.size-avcC.header);
+      function hex2(n){ return ("0"+n.toString(16)).slice(-2); }
+      var codec="avc1."+hex2(desc[1])+hex2(desc[2])+hex2(desc[3]);
+      /* sample sizes */
+      var fixedSize=dv.getUint32(stsz.start+stsz.header+4);
+      var count=dv.getUint32(stsz.start+stsz.header+8);
+      if(!count || count>2000000) return null;
+      var sizes=[];
+      for(var si=0;si<count;si++) sizes.push(fixedSize||dv.getUint32(stsz.start+stsz.header+12+si*4));
+      /* decode times / durations */
+      var dts=[],durs=[],cur=0;
+      var sttsCount=dv.getUint32(stts.start+stts.header+4);
+      for(var a=0;a<sttsCount;a++){
+        var c=dv.getUint32(stts.start+stts.header+8+a*8),d=dv.getUint32(stts.start+stts.header+12+a*8);
+        for(var b=0;b<c && dts.length<count;b++){ dts.push(cur); durs.push(d); cur+=d; }
+      }
+      if(dts.length<count) return null;
+      /* composition offsets */
+      var cto=new Array(count).fill(0);
+      if(ctts){
+        var cVer=dv.getUint8(ctts.start+ctts.header);
+        var cCount=dv.getUint32(ctts.start+ctts.header+4),idx=0;
+        for(var a2=0;a2<cCount;a2++){
+          var cc=dv.getUint32(ctts.start+ctts.header+8+a2*8);
+          var offv=cVer===1? dv.getInt32(ctts.start+ctts.header+12+a2*8) : dv.getUint32(ctts.start+ctts.header+12+a2*8);
+          for(var b2=0;b2<cc && idx<count;b2++) cto[idx++]=offv;
+        }
+      }
+      var minCts=Infinity;
+      for(var mi=0;mi<count;mi++) minCts=Math.min(minCts,dts[mi]+cto[mi]);
+      /* chunk offsets + samples per chunk */
+      var is64=stco.type==="co64";
+      var chunkCount=dv.getUint32(stco.start+stco.header+4);
+      var chunkOffsets=[];
+      for(var ci=0;ci<chunkCount;ci++){
+        chunkOffsets.push(is64? Number(dv.getBigUint64(stco.start+stco.header+8+ci*8))
+                               : dv.getUint32(stco.start+stco.header+8+ci*4));
+      }
+      var stscCount=dv.getUint32(stsc.start+stsc.header+4),stscEntries=[];
+      for(var se=0;se<stscCount;se++){
+        stscEntries.push({first:dv.getUint32(stsc.start+stsc.header+8+se*12),
+                          per:dv.getUint32(stsc.start+stsc.header+12+se*12)});
+      }
+      var offsets=new Array(count),sampleIdx=0;
+      for(var chunk=1;chunk<=chunkCount && sampleIdx<count;chunk++){
+        var per=0;
+        for(var e2=0;e2<stscEntries.length;e2++) if(stscEntries[e2].first<=chunk) per=stscEntries[e2].per;
+        var pos=chunkOffsets[chunk-1];
+        for(var k=0;k<per && sampleIdx<count;k++){
+          offsets[sampleIdx]=pos; pos+=sizes[sampleIdx]; sampleIdx++;
+        }
+      }
+      if(sampleIdx<count) return null;
+      var keySet=null;
+      if(stss){
+        keySet={};
+        var ssCount=dv.getUint32(stss.start+stss.header+4);
+        for(var ki=0;ki<ssCount;ki++) keySet[dv.getUint32(stss.start+stss.header+8+ki*4)]=true;
+      }
+      var samples=[];
+      for(var s2=0;s2<count;s2++){
+        samples.push({
+          offset:offsets[s2],size:sizes[s2],
+          ctsUs:Math.round((dts[s2]+cto[s2]-minCts)*1000000/timescale),
+          durUs:Math.round(durs[s2]*1000000/timescale),
+          key:keySet? !!keySet[s2+1] : true
+        });
+      }
+      return {codec:codec,description:desc.slice(),codedWidth:codedW,codedHeight:codedH,samples:samples};
+    }
+    return null;
+  }catch(e){ return null; }
+}
+
+async function convertOffline(){
+  var q=QUALITIES[state.quality];
+  var dims=outputDims(state.quality);
+  var st=settings();
+  var keepAudio=els.keepAudio.checked;
+  var fps=Math.max(1,Math.min(60,state.fps>0? state.fps : 30));
+  var bitrate=q.bitrate*(fps>30?1.5:1);
+
+  state.converting=true;
+  state.cancelRequested=false;
+  resetResult();
+  setControlsEnabled(false);
+  els.cancelBtn.disabled=false;
+  els.preview.pause();
+  els.progressSection.classList.remove("hidden");
+  els.progressTitle.textContent="Converting to "+q.name+"…";
+  els.progressSub.textContent="Frame-accurate conversion: "+state.width+" × "+state.height+" → "+dims.w+" × "+dims.h+", same duration, speed, "+fps+" fps and audio. Keep this tab open and your screen on.";
+  updateProgress(0,0,null,0,dims,"Preparing the frame-accurate encoder…");
+  els.progressSection.scrollIntoView({behavior:"smooth",block:"center"});
+  var startedAt=performance.now();
+  var wakeLock=null;
+  try{ if(navigator.wakeLock) wakeLock=await navigator.wakeLock.request("screen"); }catch(e){}
+
+  var src=document.createElement("video");
+  src.playsInline=true; src.preload="auto"; src.muted=true; src.loop=false;
+  src.src=state.objectUrl;
+  src.className="conversion-source";
+  document.body.appendChild(src);
+  var canvas=document.createElement("canvas");
+  canvas.className="offscreen-canvas";
+  var renderer=null, videoEncoder=null, audioEncoder=null, muxer=null;
+  var framesEncoded=0, audioEncoded=false, posterDataUrl=null, duration=0;
+  try{
+    await new Promise(function(resolve,reject){
+      var to=setTimeout(function(){ reject(new Error("The video took too long to load.")); },20000);
+      src.addEventListener("loadedmetadata",function(){ clearTimeout(to); resolve(); },{once:true});
+      src.addEventListener("error",function(){ clearTimeout(to); reject(new Error("Your browser could not read this video file.")); },{once:true});
+    });
+    duration=await resolveDuration(src);
+    if(!duration) duration=state.duration;
+    if(!duration) throw new Error("Could not read the video duration.");
+    var totalFrames=0;
+
+    /* --- decode original audio (exact samples, trimmed to duration) --- */
+    var rawBuffer=null;
+    try{ rawBuffer=await state.file.arrayBuffer(); }catch(e){ rawBuffer=null; }
+    /* Exact frame rate from the file's own sample table. Playback-based
+       fps guessing undercounts on busy devices (it read 21fps for a
+       30fps file in testing), which would change the motion. */
+    var demux=rawBuffer? await tryDemuxMp4(rawBuffer) : null;
+    if(demux && demux.samples.length && duration>0){
+      var exactFps=Math.round(demux.samples.length/duration);
+      if(exactFps>=5 && exactFps<=120){
+        fps=Math.min(60,exactFps);
+        state.fps=fps;
+        els.infoFps.textContent=fps+" fps";
+      }
+    }
+    bitrate=q.bitrate*(fps>30?1.5:1);
+    totalFrames=Math.max(1,Math.round(duration*fps));
+    els.progressSub.textContent="Frame-accurate conversion: "+state.width+" × "+state.height+" → "+dims.w+" × "+dims.h+", same duration, speed, "+fps+" fps and audio. Keep this tab open and your screen on.";
+    var audioBuffer=null;
+    if(keepAudio && rawBuffer){
+      try{
+        var raw=rawBuffer;
+        var AC=window.OfflineAudioContext||window.AudioContext||window.webkitAudioContext;
+        var actx=new AC(2,1,48000);
+        audioBuffer=await actx.decodeAudioData(raw.slice(0)) /* decodeAudioData detaches its input; keep rawBuffer for video */;
+        if(actx.close) { try{ await actx.close(); }catch(e){} }
+      }catch(e){ audioBuffer=null; }
+    }
+    var audioChannels=audioBuffer? Math.min(2,audioBuffer.numberOfChannels) : 0;
+    var audioRate=audioBuffer? audioBuffer.sampleRate : 48000;
+    /* AAC first (plays everywhere); Opus-in-MP4 fallback for browsers
+       without an AAC encoder — the voice must never silently vanish. */
+    var audioCodec=null,audioCodecLabel="";
+    if(audioBuffer && typeof AudioEncoder!=="undefined" && typeof AudioData!=="undefined"){
+      var aCandidates=[
+        {codec:"mp4a.40.2",mux:"aac",label:"AAC",sampleRate:audioRate,bitrate:192000},
+        {codec:"opus",mux:"opus",label:"Opus",sampleRate:48000,bitrate:160000}
+      ];
+      for(var aci=0;aci<aCandidates.length && !audioCodec;aci++){
+        if(aCandidates[aci].codec==="opus" && audioRate!==48000) continue;
+        try{
+          var aSup=await AudioEncoder.isConfigSupported({
+            codec:aCandidates[aci].codec,sampleRate:aCandidates[aci].sampleRate,
+            numberOfChannels:audioChannels,bitrate:aCandidates[aci].bitrate});
+          if(aSup.supported) audioCodec=aCandidates[aci];
+        }catch(e){}
+      }
+      if(audioCodec) audioCodecLabel=audioCodec.label;
+    }
+    var useAudio=!!audioCodec;
+
+    /* --- video encoder config (hardware first) --- */
+    var codec=dims.w*dims.h>2560*1440 ? "avc1.640033" : (dims.w*dims.h>1920*1080 ? "avc1.640032" : "avc1.640028");
+    var vCfg=null;
+    var accelModes=["prefer-hardware","no-preference","prefer-software"];
+    /* Constant bitrate first: variable rate control makes quality (and
+       perceived brightness) pulse up at each keyframe and sag between
+       them — a visible light/flicker glitch. Fall back to the default
+       mode only where constant is not supported. */
+    for(var ai=0;ai<accelModes.length && !vCfg;ai++){
+      for(var bi=0;bi<2 && !vCfg;bi++){
+        var cand={codec:codec,width:dims.w,height:dims.h,bitrate:Math.round(bitrate),
+          framerate:fps,hardwareAcceleration:accelModes[ai],latencyMode:"quality",
+          avc:{format:"avc"}};
+        if(bi===0) cand.bitrateMode="constant";
+        try{
+          var vSup=await VideoEncoder.isConfigSupported(cand);
+          if(vSup.supported) vCfg=cand;
+        }catch(e){}
+      }
+    }
+    if(!vCfg){
+      var unavail=new Error("Frame-accurate "+q.name+" encoding is not supported on this device.");
+      unavail.offlineUnavailable=true;
+      throw unavail;
+    }
+
+    /* Large exports (e.g. 60s of 4K ≈ 200 MB) are streamed to on-device
+       storage instead of RAM, so finishing cannot hang/OOM the page. */
+    var opfsWritable=null,opfsHandle=null;
+    var estBytes=bitrate*duration/8;
+    if(estBytes>80*1024*1024 && navigator.storage && navigator.storage.getDirectory &&
+       Mp4Muxer.FileSystemWritableFileStreamTarget){
+      try{
+        /* Only stream to storage when the quota clearly fits the file;
+           an errored writable at the end would lose the whole export. */
+        if(navigator.storage.estimate){
+          var est=await navigator.storage.estimate();
+          if(est && est.quota && est.quota-(est.usage||0) < estBytes*1.25)
+            throw new Error("storage quota too small for streaming; using memory");
+        }
+        var rootDir=await navigator.storage.getDirectory();
+        opfsHandle=await rootDir.getFileHandle("ultrascale-output.mp4",{create:true});
+        opfsWritable=await opfsHandle.createWritable();
+      }catch(e){ opfsWritable=null; opfsHandle=null; }
+    }
+    muxer=new Mp4Muxer.Muxer({
+      target:opfsWritable? new Mp4Muxer.FileSystemWritableFileStreamTarget(opfsWritable)
+                          : new Mp4Muxer.ArrayBufferTarget(),
+      video:{codec:"avc",width:dims.w,height:dims.h,frameRate:fps},
+      audio:useAudio? {codec:audioCodec.mux,sampleRate:audioRate,numberOfChannels:audioChannels} : undefined,
+      fastStart:opfsWritable? false : "in-memory",
+      firstTimestampBehavior:"offset"
+    });
+    var encodeError=null;
+    videoEncoder=new VideoEncoder({
+      output:function(chunk,meta){ try{ muxer.addVideoChunk(chunk,meta); }catch(e){ encodeError=encodeError||e; } },
+      error:function(e){ encodeError=encodeError||e; }
+    });
+    videoEncoder.configure(vCfg);
+    if(useAudio){
+      audioEncoder=new AudioEncoder({
+        output:function(chunk,meta){ try{ muxer.addAudioChunk(chunk,meta); }catch(e){ encodeError=encodeError||e; } },
+        error:function(e){ encodeError=encodeError||e; }
+      });
+      audioEncoder.configure({codec:audioCodec.codec,sampleRate:audioRate,numberOfChannels:audioChannels,bitrate:audioCodec.bitrate});
+      /* Encode the original audio once, at its original timing, trimmed
+         to exactly the video duration — it cannot repeat or overrun. */
+      var totalSamples=Math.min(audioBuffer.length,Math.round(duration*audioRate));
+      var CHUNK=4096;
+      for(var off=0;off<totalSamples;off+=CHUNK){
+        if(state.cancelRequested) throw new Error("cancelled");
+        var n=Math.min(CHUNK,totalSamples-off);
+        var data=new Float32Array(n*audioChannels);
+        for(var ch=0;ch<audioChannels;ch++){
+          data.set(audioBuffer.getChannelData(ch).subarray(off,off+n),ch*n);
+        }
+        var ad=new AudioData({format:"f32-planar",sampleRate:audioRate,
+          numberOfFrames:n,numberOfChannels:audioChannels,
+          timestamp:Math.round(off*1000000/audioRate),data:data});
+        audioEncoder.encode(ad);
+        ad.close();
+        while(audioEncoder.encodeQueueSize>16) await sleepMs(5);
+      }
+      audioEncoded=true;
+    }
+
+    canvas.width=dims.w; canvas.height=dims.h;
+    document.body.appendChild(canvas);
+    renderer=new Renderer(canvas);
+    renderer.resize(dims.w,dims.h);
+
+    /* --- process every frame at the original frame rate --- */
+    var frameDurUs=Math.round(1000000/fps);
+    function encodeCanvasAt(index){
+      /* Tag frames as sRGB/BT.709 full-range (what the canvas holds) so
+         the encoder signals the right colour space — untagged frames
+         can be read back with the wrong range and look washed-out or
+         brighter than the original. */
+      var frame;
+      try{
+        frame=new VideoFrame(canvas,{timestamp:Math.round(index*1000000/fps),duration:frameDurUs,
+          colorSpace:{primaries:"bt709",transfer:"iec61966-2-1",matrix:"rgb",fullRange:true}});
+      }catch(e){
+        frame=new VideoFrame(canvas,{timestamp:Math.round(index*1000000/fps),duration:frameDurUs});
+      }
+      videoEncoder.encode(frame,{keyFrame:(index%(fps*2)===0)});
+      frame.close();
+      framesEncoded++;
+    }
+    function reportFrame(index){
+      var elapsed=(performance.now()-startedAt)/1000;
+      var pct=(index+1)/totalFrames*100;
+      var remaining=pct>1? Math.max(0,elapsed*(100-pct)/pct) : null;
+      updateProgress(pct,elapsed,remaining,framesEncoded,dims,
+        "Frame "+framesEncoded.toLocaleString()+" of "+totalFrames.toLocaleString()+" — exact duration, speed and audio preserved.");
+    }
+    var decoderConfig=null;
+    if(demux){
+      var dcand={codec:demux.codec,codedWidth:demux.codedWidth,codedHeight:demux.codedHeight,
+                 description:demux.description,hardwareAcceleration:"prefer-hardware"};
+      try{
+        var dSup=await VideoDecoder.isConfigSupported(dcand);
+        if(dSup.supported) decoderConfig=dcand;
+        else{
+          dcand.hardwareAcceleration="no-preference";
+          dSup=await VideoDecoder.isConfigSupported(dcand);
+          if(dSup.supported) decoderConfig=dcand;
+        }
+      }catch(e){ decoderConfig=null; }
+    }
+    if(demux && decoderConfig){
+      /* Sequential decode: each source frame decoded once, stamped at
+         its original time, enhanced and encoded. Output frame count is
+         exactly round(duration × fps) — no dropped/stretched tail. */
+      var nextIndex=0,decoderError=null,haveCanvas=false;
+      var decoder=new VideoDecoder({
+        output:function(frame){
+          try{
+            var idx=Math.max(0,Math.min(totalFrames-1,Math.round(frame.timestamp/1000000*fps)));
+            if(idx>=nextIndex){
+              while(nextIndex<idx && haveCanvas){ encodeCanvasAt(nextIndex); nextIndex++; }
+              renderer.draw(frame,st);
+              haveCanvas=true;
+              encodeCanvasAt(idx);
+              nextIndex=idx+1;
+              if(idx%3===0 || idx===totalFrames-1) reportFrame(idx);
+            }
+          }catch(e){ decoderError=decoderError||e; }
+          frame.close();
+        },
+        error:function(e){ decoderError=decoderError||e; }
+      });
+      try{
+        decoder.configure(decoderConfig);
+        for(var si2=0;si2<demux.samples.length;si2++){
+          if(state.cancelRequested) throw new Error("cancelled");
+          if(decoderError) throw new Error("Video decoding failed: "+(decoderError.message||decoderError));
+          if(encodeError) throw new Error("The video encoder failed: "+(encodeError.message||encodeError));
+          var smp=demux.samples[si2];
+          decoder.decode(new EncodedVideoChunk({
+            type:smp.key?"key":"delta",timestamp:smp.ctsUs,duration:smp.durUs,
+            data:rawBuffer.slice(smp.offset,smp.offset+smp.size)
+          }));
+          while(decoder.decodeQueueSize>4 || videoEncoder.encodeQueueSize>6){
+            if(state.cancelRequested) throw new Error("cancelled");
+            await sleepMs(8);
+          }
+        }
+        await decoder.flush();
+      }finally{
+        try{ if(decoder.state!=="closed") decoder.close(); }catch(e){}
+      }
+      if(decoderError) throw new Error("Video decoding failed: "+(decoderError.message||decoderError));
+      if(!haveCanvas) throw new Error("No video frames could be decoded from this file.");
+      while(nextIndex<totalFrames){ encodeCanvasAt(nextIndex); nextIndex++; }
+      reportFrame(totalFrames-1);
+    }else{
+      /* Seek-stepping fallback for containers/codecs we cannot demux
+         (WebM, HEVC MOV…): still frame-stamped offline, just slower. */
+      for(var i=0;i<totalFrames;i++){
+        if(state.cancelRequested) throw new Error("cancelled");
+        if(encodeError) throw new Error("The video encoder failed: "+(encodeError.message||encodeError));
+        var t=Math.min((i+0.5)/fps,Math.max(0,duration-0.001));
+        await seekVideoTo(src,t);
+        await waitFramePresented(src);
+        if(src.readyState<2) continue;
+        renderer.draw(src,st);
+        encodeCanvasAt(i);
+        while(videoEncoder.encodeQueueSize>6){
+          if(state.cancelRequested) throw new Error("cancelled");
+          await sleepMs(8);
+        }
+        if(i%3===0 || i===totalFrames-1) reportFrame(i);
+      }
+    }
+    try{ posterDataUrl=capturePoster(canvas); }catch(e){ posterDataUrl=null; }
+    updateProgress(99,(performance.now()-startedAt)/1000,null,framesEncoded,dims,"Finishing the MP4 file…");
+    await videoEncoder.flush();
+    if(audioEncoder) await audioEncoder.flush();
+    if(encodeError) throw new Error("The video encoder failed: "+(encodeError.message||encodeError));
+    muxer.finalize();
+    var blob;
+    if(opfsWritable){
+      await opfsWritable.close();
+      var outFile=await opfsHandle.getFile();
+      blob=new Blob([outFile],{type:"video/mp4"});
+    }else{
+      blob=new Blob([muxer.target.buffer],{type:"video/mp4"});
+    }
+    if(!blob.size) throw new Error("The encoder produced an empty file.");
+    finishResult(blob,"mp4","MP4 (H.264"+(audioEncoded?" + "+audioCodecLabel:"")+")",framesEncoded,duration,posterDataUrl,
+      "frame-accurate",fps,audioEncoded,startedAt,dims,q);
+  }finally{
+    try{ if(videoEncoder && videoEncoder.state!=="closed") videoEncoder.close(); }catch(e){}
+    try{ if(audioEncoder && audioEncoder.state!=="closed") audioEncoder.close(); }catch(e){}
+    if(renderer) renderer.dispose();
+    canvas.remove();
+    try{ src.pause(); }catch(e){}
+    src.removeAttribute("src"); src.load(); src.remove();
+    if(wakeLock){ try{ await wakeLock.release(); }catch(e){} }
+  }
+}
+
+async function convertRealtime(){
+  var q=QUALITIES[state.quality];
+  var dims=outputDims(state.quality);
+  var st=settings();
+  var keepAudio=els.keepAudio.checked;
+  var sourceFps=state.fps>0? state.fps : 30;
+  var fps=Math.min(sourceFps, state.quality==="2160" ? 30 : 60);
+  var minFrameInterval=1/fps;
+
+  state.converting=true;
+  state.cancelRequested=false;
+  resetResult();
+  setControlsEnabled(false);
+  els.cancelBtn.disabled=false;
+  els.preview.pause();
+  els.progressSection.classList.remove("hidden");
+  els.progressTitle.textContent="Converting to "+q.name+"…";
+  els.progressSub.textContent="Real-time fallback encoder (this browser has no frame-accurate encoder): "+state.width+" × "+state.height+" → "+dims.w+" × "+dims.h+". Keep this tab open and your screen on.";
+  updateProgress(0,0,null,0,dims,"Preparing the encoder…");
+  els.progressSection.scrollIntoView({behavior:"smooth",block:"center"});
+
+  /* Wake lock: keep the screen on during a long conversion (best effort). */
+  var wakeLock=null;
+  try{ if(navigator.wakeLock) wakeLock=await navigator.wakeLock.request("screen"); }catch(e){}
+
+  /* Source element dedicated to conversion (preview stays untouched). */
+  var src=document.createElement("video");
+  src.playsInline=true; src.preload="auto"; src.crossOrigin="anonymous"; src.loop=false;
+  src.src=state.objectUrl;
+  await new Promise(function(resolve,reject){
+    var to=setTimeout(function(){ reject(new Error("The video took too long to load.")); },20000);
+    src.addEventListener("loadedmetadata",function(){ clearTimeout(to); resolve(); },{once:true});
+    src.addEventListener("error",function(){ clearTimeout(to); reject(new Error("Your browser could not read this video file.")); },{once:true});
+  });
+  var duration=await resolveDuration(src);
+  if(!duration) duration=state.duration;
+  if(!duration) throw new Error("Could not read the video duration.");
+  /* Keep the conversion source in the document (2px, near-invisible):
+     detached videos may never present frames, which starves
+     requestVideoFrameCallback and freezes the export. */
+  src.className="conversion-source";
+  document.body.appendChild(src);
+
+  /* Output canvas + renderer at the exact target size. */
+  var canvas=document.createElement("canvas");
+  canvas.className="offscreen-canvas";
+  canvas.width=dims.w; canvas.height=dims.h;
+  document.body.appendChild(canvas);
+  var renderer;
+  try{
+    renderer=new Renderer(canvas);
+    renderer.resize(dims.w,dims.h);
+  }catch(e){
+    canvas.remove();
+    throw new Error("Your device could not create a "+dims.w+" × "+dims.h+" canvas (not enough graphics memory).");
+  }
+
+  /* Prepare playback BEFORE creating the capture stream, audio tap or
+     recorder. Those tracks' clocks start the moment they are created;
+     waiting to buffer/rewind after creating them (slow at 4K) offsets
+     the audio timestamps by seconds, producing a frozen/black tail
+     with the voice arriving/repeating at the end. */
+  if(src.readyState<3){
+    await new Promise(function(resolve){
+      var done=false;
+      var finish=function(){ if(!done){ done=true; resolve(); } };
+      src.addEventListener("canplay",finish,{once:true});
+      setTimeout(finish,4000);
+    });
+  }
+  /* Rewind to the very start and verify the playhead landed there (a
+     pending seek from duration probing can otherwise leave it at the
+     end, ending the conversion immediately with a broken file). */
+  for(var seekTry=0; seekTry<4 && src.currentTime>0.08; seekTry++){
+    try{ src.currentTime=0; }catch(e){}
+    await new Promise(function(resolve){
+      var waited=0;
+      var iv=setInterval(function(){
+        waited+=100;
+        if(src.currentTime<=0.08 || waited>=1500){ clearInterval(iv); resolve(); }
+      },100);
+    });
+  }
+  if(src.currentTime>Math.min(0.5,duration/4)){
+    renderer.dispose(); canvas.remove(); src.remove();
+    throw new Error("The video could not be rewound to the start. Please tap Convert again.");
+  }
+  if(state.cancelRequested){ renderer.dispose(); canvas.remove(); src.remove(); throw new Error("cancelled"); }
+
+  /* Video track: manual frame push when available (no duplicate/glitch
+     frames), otherwise a fixed-rate capture. */
+  var stream=null, videoTrack=null, manualFrames=false;
+  try{
+    stream=canvas.captureStream(0);
+    videoTrack=stream.getVideoTracks()[0];
+    manualFrames=!!(videoTrack && typeof videoTrack.requestFrame==="function");
+    if(!manualFrames) throw new Error("manual frames unavailable");
+  }catch(e){
+    stream=canvas.captureStream(fps);
+    videoTrack=stream.getVideoTracks()[0];
+    manualFrames=false;
+  }
+  if(!videoTrack){ renderer.dispose(); canvas.remove(); throw new Error("Canvas video capture is not available in this browser."); }
+
+  /* Audio: Web Audio tap (silent monitoring, full-level recording),
+     falling back to the element's own captureStream audio track. */
+  var audioCtx=null, audioNote="", audioNodes=[];
+  if(keepAudio){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) throw new Error("no Web Audio");
+      audioCtx=new AC();
+      await audioCtx.resume();
+      var sourceNode=audioCtx.createMediaElementSource(src);
+      var destNode=audioCtx.createMediaStreamDestination();
+      var monitor=audioCtx.createGain(); monitor.gain.value=0;
+      sourceNode.connect(destNode);
+      sourceNode.connect(monitor); monitor.connect(audioCtx.destination);
+      audioNodes=[sourceNode,destNode,monitor];
+      try{ await audioCtx.suspend(); }catch(e){} /* clock frozen until start */
+      var aTracks=destNode.stream.getAudioTracks();
+      if(aTracks.length) stream.addTrack(aTracks[0]);
+      else throw new Error("no audio track");
+      src.muted=false; src.volume=1;
+    }catch(e){
+      if(audioCtx){ try{ audioCtx.close(); }catch(_){} audioCtx=null; }
+      try{
+        var cap=src.captureStream? src.captureStream() : (src.mozCaptureStream? src.mozCaptureStream() : null);
+        var capAudio=cap? cap.getAudioTracks() : [];
+        if(capAudio.length){
+          stream.addTrack(capAudio[0]);
+          src.muted=false; src.volume=1;
+          audioNote=" (audio will play aloud while converting)";
+        }else{
+          src.muted=true;
+          audioNote=" — note: this browser could not capture the audio track, so the export will be silent.";
+        }
+      }catch(e2){
+        src.muted=true;
+        audioNote=" — note: this browser could not capture the audio track, so the export will be silent.";
+      }
+    }
+  }else{
+    src.muted=true;
+  }
+
+  var recorder;
+  try{
+    recorder=new MediaRecorder(stream,{
+      mimeType:exportFormat.mime,
+      videoBitsPerSecond:q.bitrate,
+      audioBitsPerSecond:192000
+    });
+  }catch(e){
+    try{ recorder=new MediaRecorder(stream,{mimeType:exportFormat.mime}); }
+    catch(e2){ renderer.dispose(); canvas.remove(); throw new Error("The video encoder could not start at "+q.name+" in this browser."); }
+  }
+  var chunks=[];
+  recorder.ondataavailable=function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+  var recorderStopped=new Promise(function(resolve){
+    recorder.onstop=function(){ resolve(); };
+    recorder.onerror=function(){ resolve(); };
+  });
+
+  var frames=0, startedAt=performance.now(), lastUi=0, ended=false, lastDrawnTime=-1;
+  var hasRvfc=("requestVideoFrameCallback" in HTMLVideoElement.prototype);
+  var lastFrameAt=performance.now(), lastFrameMediaTime=0, truncatedTail=false, rvfcSeen=false;
+  var recorderStarted=false;
+  var posterDataUrl=null;
+  function drawCurrent(force,mediaTime){
+    /* Never draw an ended / not-ready video element, and never draw a
+       frame timestamped at (or past) the very end: several browsers
+       present a black frame there, and it would become the final frame
+       of the export. The canvas already holds the last real frame, so
+       skipping the draw keeps the picture correct. */
+    if(src.ended || src.readyState<2) return false;
+    var mt=(typeof mediaTime==="number") ? mediaTime : src.currentTime;
+    if(duration>0 && mt>=duration-0.02) return false;
+    /* Throttle to the output frame rate (4K capped at 30fps): pushing
+       every 60fps frame into a 4K encoder is wasted heat and memory. */
+    if(!force && lastDrawnTime>=0 && (mt-lastDrawnTime)<minFrameInterval*0.85) return false;
+    lastDrawnTime=mt;
+    try{ renderer.draw(src,st); }catch(e){ /* a dropped frame beats a crash */ return false; }
+    frames++;
+    if(manualFrames){ try{ videoTrack.requestFrame(); }catch(e){} }
+    return true;
+  }
+  function report(status){
+    var elapsed=(performance.now()-startedAt)/1000;
+    var pct=duration>0? (src.currentTime/duration)*100 : 0;
+    var remaining=null;
+    if(pct>2 && pct<100) remaining=Math.max(0,elapsed*(100-pct)/pct);
+    updateProgress(pct,elapsed,remaining,frames,dims,status);
+  }
+
+  var stallTimer=null, lastTime=0, lastAdvance=performance.now();
+  try{
+    /* Paint the first frame before recording starts so the file never
+       begins on a black/glitch frame. */
+    if(state.cancelRequested) throw new Error("cancelled");
+    drawCurrent(true);
+    /* Recorder starts first (first frame already painted, playback
+       buffered so it begins immediately in the promise below): the
+       output then covers the full input duration with no missing head
+       and no black head. */
+    startedAt=performance.now();
+    lastFrameAt=startedAt; lastAdvance=startedAt; lastTime=src.currentTime;
+    lastFrameMediaTime=src.currentTime;
+    if(audioCtx){ try{ audioCtx.resume(); }catch(e){} }
+    recorder.start(1000);
+    recorderStarted=true;
+    updateProgress(0,0,null,frames,dims,"Converting… upscaling and enhancing every frame."+audioNote);
+
+    await new Promise(function(resolve,reject){
+      var settled=false;
+      function settle(fn,val){ if(!settled){ settled=true; cleanup(); fn(val); } }
+      function cleanup(){
+        if(stallTimer) clearInterval(stallTimer);
+        if(drawTimer) clearInterval(drawTimer);
+        src.removeEventListener("ended",onEnded);
+      }
+      var instantEndRecoveries=0;
+      function onEnded(){
+        var elapsedSec=(performance.now()-startedAt)/1000;
+        if(duration>3 && elapsedSec<0.6 && instantEndRecoveries<1){
+          /* Playhead jumped straight to the end (stale seek): replay
+             from the start instead of exporting a truncated file. */
+          instantEndRecoveries++;
+          try{ src.currentTime=0; }catch(e){}
+          var rp=src.play(); if(rp&&rp.catch) rp.catch(function(){});
+          return;
+        }
+        ended=true; settle(resolve);
+      }
+      src.addEventListener("ended",onEnded);
+      src.addEventListener("error",function(){ settle(reject,new Error("Playback failed during conversion.")); },{once:true});
+
+      /* Frame source: requestVideoFrameCallback is authoritative when
+         available — it fires exactly once per presented frame. A timer
+         is only a fallback for browsers without it. (A timer/timeupdate
+         draw running alongside rVFC both doubles the 4K GPU uploads and
+         draws the element after its video track has ended, which is
+         exactly how black/frozen tails get recorded.) */
+      /* Safety-net timer: drawCurrent throttles by media time, so this
+         never doubles GPU work when rVFC is flowing — it only fills in
+         when rVFC is starved (detached/offscreen video, some WebViews).
+         It stops drawing once presented frames have clearly ended near
+         the duration, so it cannot record a black/frozen tail. */
+      var drawTimer=setInterval(function(){
+        if(settled || src.paused || src.ended) return;
+        if(duration>0 && src.currentTime>=duration-0.05) return;
+        if(rvfcSeen && performance.now()-lastFrameAt>Math.max(400,3000/Math.max(1,sourceFps)) &&
+           lastFrameMediaTime>=duration-Math.max(0.6,2/Math.max(1,sourceFps))) return;
+        drawCurrent();
+      },33);
+      stallTimer=setInterval(function(){
+        if(state.cancelRequested){ settle(reject,new Error("cancelled")); return; }
+        var nowMs=performance.now();
+        if(src.currentTime>lastTime+0.05){ lastTime=src.currentTime; lastAdvance=nowMs; }
+        else if(!src.paused && nowMs-lastAdvance>9000){
+          settle(reject,new Error("Conversion stalled — the video stopped playing. Keep the tab in the foreground and try again."));
+          return;
+        }
+        /* End watchdog 1: playback reached the duration but 'ended' is
+           delayed — finish now instead of recording a silent tail. */
+        if(duration>0 && nowMs-startedAt>600 && src.currentTime>=duration-0.05){
+          ended=true; settle(resolve); return;
+        }
+        /* End watchdog 2: the video track has finished (no new frame
+           presented for several frame intervals) while audio/container
+           runs on. Finish here and trim that audio-only tail — recording
+           it would append a frozen last frame with the voice carrying on
+           (or repeating) past the picture. The no-frame window scales
+           with the source frame rate so slideshow-style videos keep
+           their full length. */
+        var frameIntervalMs=1000/Math.max(1,sourceFps);
+        var noFrameMs=Math.min(2000,Math.max(650,frameIntervalMs*3));
+        var tailWindow=Math.max(0.6,(frameIntervalMs/1000)*2);
+        if(hasRvfc && duration>0 && !src.paused && nowMs-startedAt>600 &&
+           nowMs-lastFrameAt>noFrameMs && lastFrameMediaTime>=duration-tailWindow){
+          truncatedTail=true; ended=true; settle(resolve); return;
+        }
+        /* End watchdog 3 (hard cap): never record materially longer
+           than the input, whatever the container claims. */
+        if(duration>0 && nowMs-startedAt>(duration+4)*1000){
+          truncatedTail=true; ended=true; settle(resolve); return;
+        }
+        report();
+      },250);
+
+      function frameCb(now,meta){
+        if(settled) return;
+        rvfcSeen=true;
+        lastFrameAt=performance.now();
+        lastFrameMediaTime=(meta && typeof meta.mediaTime==="number")? meta.mediaTime : src.currentTime;
+        if(duration>0 && lastFrameMediaTime>=duration-0.05 && performance.now()-startedAt>600){
+          /* Final presented frame is at the end timestamp: do not draw
+             it (it is black in several browsers) — the canvas holds the
+             last real frame. Finish cleanly here. */
+          ended=true; settle(resolve); return;
+        }
+        drawCurrent(false,lastFrameMediaTime);
+        if(lastFrameAt-lastUi>200){ lastUi=lastFrameAt; report(); }
+        if(hasRvfc) src.requestVideoFrameCallback(frameCb);
+        else requestAnimationFrame(frameCb);
+      }
+      var playPromise=src.play();
+      if(playPromise && playPromise.catch){
+        playPromise.catch(function(){ settle(reject,new Error("The browser blocked playback for conversion. Tap Convert again.")); });
+      }
+      if(hasRvfc) src.requestVideoFrameCallback(frameCb);
+      else requestAnimationFrame(frameCb);
+    });
+  }finally{
+    /* Stop the recorder immediately when the source ends. Waiting here
+       (to "flush") only appends a tail of silence and, with auto frame
+       capture, black frames after the real video — recorder.stop()
+       itself flushes the final encoded data before onstop. The last
+       real frame was already captured and is held until this stop, so
+       the output duration matches the input. */
+    if(recorderStarted && recorder.state!=="inactive"){
+      try{ recorder.stop(); }catch(e){}
+    }
+    /* Pause the source the instant recording stops — before awaiting
+       the encoder flush — so no audio tail/replay can be captured and
+       nothing keeps playing in the background. loop is off everywhere. */
+    try{ src.pause(); }catch(e){}
+    src.loop=false;
+    if(recorderStarted) await recorderStopped;
+    audioNodes.forEach(function(n){ try{ n.disconnect(); }catch(e){} });
+    audioNodes=[];
+    stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+    if(audioCtx){ try{ await audioCtx.close(); }catch(e){} }
+    if(wakeLock){ try{ await wakeLock.release(); }catch(e){} }
+    /* Poster from the held last real frame, then release the full-size
+       canvas/WebGL resources before assembling/showing the result. */
+    if(recorderStarted && !state.cancelRequested){
+      try{ posterDataUrl=capturePoster(canvas); }catch(e){ posterDataUrl=null; }
+    }
+    renderer.dispose();
+    canvas.remove();
+    src.removeAttribute("src"); src.load(); src.remove();
+  }
+
+  if(state.cancelRequested) throw new Error("cancelled");
+
+  var blob=new Blob(chunks,{type:exportFormat.mime.split(";")[0]});
+  chunks.length=0;
+  if(!blob.size) throw new Error("The encoder produced an empty file.");
+  finishResult(blob,exportFormat.ext,exportFormat.label,frames,duration,posterDataUrl,
+    "realtime-fallback",fps,keepAudio && !audioNote,startedAt,dims,q);
+}
+
+/* Shared result presentation for both engines. Completion stays
+   lightweight: poster + working download immediately, preview video
+   loads only when the user presses Play. */
+function finishResult(blob,ext,formatLabel,frames,duration,posterDataUrl,engine,fps,audioKept,startedAt,dims,q){
+  updateProgress(100,(performance.now()-startedAt)/1000,0,frames,dims,"Done — preparing your download…");
+  var base=(state.file.name||"video").replace(/\.[^.]+$/,"").replace(/[^\w\- ]+/g,"").trim()||"video";
+  var filename=base+"-"+q.name+"."+ext;
+  state.outputBlob=blob;
+  state.outputName=filename;
+  state.outputUrl=URL.createObjectURL(blob);
+  state.posterDataUrl=posterDataUrl;
+  state.lastResult={
+    quality:q.name, width:dims.w, height:dims.h,
+    requestedWidth:dims.w, requestedHeight:dims.h,
+    size:blob.size, format:formatLabel, ext:ext,
+    filename:filename, frames:frames, fps:fps, engine:engine,
+    duration:duration, inputDuration:duration,
+    outputDuration:engine==="frame-accurate" && fps? frames/fps : 0,
+    audio:!!audioKept, verified:false,
+    recordedSeconds:(performance.now()-startedAt)/1000,
+    poster:!!posterDataUrl
+  };
+  setBeforeAfter(false);
+  els.successText.textContent="Done! Your video was converted from "+state.width+" × "+state.height+" to "+dims.w+" × "+dims.h+" ("+q.name+") in "+formatLabel+", "+fmtBytes(blob.size)+"."+
+    (engine==="frame-accurate"
+      ? " Same duration ("+fmtTime(duration)+"), same "+fps+" fps speed"+(audioKept?", same original audio":"")+" — only the resolution changed."+(els.keepAudio.checked&&!audioKept?" Note: this browser could not copy the audio track, so this export is silent — Chrome keeps the audio.":"")
+      : " Note: this browser used the real-time fallback encoder, so check the ending; Chrome gives the frame-accurate result.");
+  els.cmpResBefore.textContent=state.width+" × "+state.height+" ("+resLabel(state.width,state.height)+")";
+  els.cmpResAfter.textContent=dims.w+" × "+dims.h+" ("+q.name+")";
+  els.cmpDurBefore.textContent=fmtTime(duration)+" ("+duration.toFixed(2)+"s)";
+  els.cmpDurAfter.textContent=engine==="frame-accurate"&&fps? fmtTime(frames/fps)+" ("+(frames/fps).toFixed(2)+"s, "+frames.toLocaleString()+" frames)" : "—";
+  els.cmpFpsBefore.textContent=(state.fps||fps)+" fps";
+  els.cmpFpsAfter.textContent=fps+" fps";
+  els.cmpSizeBefore.textContent=fmtBytes(state.file.size);
+  els.cmpSizeAfter.textContent=fmtBytes(blob.size);
+  els.cmpFmtBefore.textContent=(state.file.type||"video").split(";")[0].replace("video/","").toUpperCase();
+  els.cmpFmtAfter.textContent=formatLabel;
+  els.downloadBtn.href=state.outputUrl;
+  els.downloadBtn.setAttribute("download",filename);
+  els.downloadText.textContent="Download "+q.name+" video ("+fmtBytes(blob.size)+")";
+  els.resultSection.classList.remove("hidden");
+  finishConversionUI();
+  els.resultSection.scrollIntoView({behavior:"smooth",block:"start"});
+  var urlSnapshot=state.outputUrl;
+  setTimeout(function(){
+    if(state.outputUrl!==urlSnapshot || state.loadedAfter) return;
+    probeVideo(urlSnapshot).then(function(v){
+      if(state.outputUrl!==urlSnapshot || !state.lastResult) return;
+      if(v.w && v.h){
+        state.lastResult.width=v.w; state.lastResult.height=v.h;
+        state.lastResult.verified=true;
+        if(v.duration) state.lastResult.outputDuration=v.duration;
+        els.cmpResAfter.textContent=v.w+" × "+v.h+" ("+q.name+")";
+      }
+    });
+  },900);
+}
+
+/* Read back a video's true dimensions; also repairs the "Infinity
+   duration" quirk of browser-recorded WebM files. */
+function probeVideo(url){
+  return new Promise(function(resolve){
+    var v=document.createElement("video");
+    v.muted=true; v.playsInline=true; v.loop=false; v.preload="metadata"; v.src=url;
+    var done=false;
+    function finish(){
+      if(done) return; done=true;
+      var out={w:v.videoWidth||0,h:v.videoHeight||0,duration:isFinite(v.duration)?v.duration:0};
+      try{ v.pause(); }catch(e){}
+      v.removeAttribute("src"); v.load();
+      resolve(out);
+    }
+    v.addEventListener("loadedmetadata",finish,{once:true});
+    v.addEventListener("error",finish,{once:true});
+    setTimeout(finish,3000);
+  });
+}
+
+/* ---------------- before / after + result actions ---------------- */
+function setBeforeAfter(showBefore){
+  state.previewView=showBefore?"before":"after";
+  els.baBefore.setAttribute("aria-pressed",showBefore?"true":"false");
+  els.baAfter.setAttribute("aria-pressed",showBefore?"false":"true");
+  var loaded=showBefore? state.loadedBefore : state.loadedAfter;
+  els.beforeVideo.classList.toggle("hidden",!(showBefore&&loaded));
+  els.afterVideo.classList.toggle("hidden",!(!showBefore&&loaded));
+  var showPoster=!showBefore && !loaded && !!state.posterDataUrl;
+  if(showPoster) els.resultPoster.src=state.posterDataUrl;
+  els.resultPoster.classList.toggle("hidden",!showPoster);
+  els.playPreviewBtn.classList.toggle("hidden",loaded);
+  els.playPreviewText.textContent=showBefore? "Play original" : "Play preview";
+  if(showBefore) els.afterVideo.pause(); else els.beforeVideo.pause();
+}
+els.playPreviewBtn.addEventListener("click",function(){
+  /* Load the preview file only now, on explicit tap. */
+  if(state.previewView==="before"){
+    if(!state.loadedBefore){ els.beforeVideo.src=state.objectUrl; state.loadedBefore=true; }
+    setBeforeAfter(true);
+    var pb=els.beforeVideo.play(); if(pb&&pb.catch) pb.catch(function(){});
+  }else{
+    if(!state.loadedAfter && state.outputUrl){ els.afterVideo.src=state.outputUrl; state.loadedAfter=true; }
+    setBeforeAfter(false);
+    var pa=els.afterVideo.play(); if(pa&&pa.catch) pa.catch(function(){});
+  }
+});
+els.baBefore.addEventListener("click",function(){ setBeforeAfter(true); });
+els.baAfter.addEventListener("click",function(){ setBeforeAfter(false); });
+els.againBtn.addEventListener("click",function(){
+  els.workspace.scrollIntoView({behavior:"smooth",block:"start"});
+});
+els.newVideoBtn.addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(function(){ els.fileInput.click(); },450);
+});
+
+/* ---------------- init ---------------- */
+[els.preview,els.beforeVideo,els.afterVideo].forEach(function(v){ v.loop=false; });
+syncSliderOutputs();
+refreshQualityUI();
+/* Support/testing hooks: load a file and run conversion programmatically. */
+window.__ultrascale.loadFile=function(f){ handleFile(f); };
+window.__ultrascale.setQuality=function(k){ state.quality=k; refreshQualityUI(); if(state.preset==="auto") applyAuto(); };
+window.__ultrascale.settings=settings;
+window.__ultrascale.autoParams=autoParams;
+window.__ultrascale.convert=function(){ return convert(); };
+window.__ultrascale.offlineSupported=offlineSupported;
+})();
+</script>
+</body>
+</html>
