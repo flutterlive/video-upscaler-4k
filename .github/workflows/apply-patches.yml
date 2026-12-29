@@ -1,5 +1,5 @@
 name: Apply pro patches
-on: {push: {paths: [website-pro-patches.zip]}}
+on: [workflow_dispatch, push]
 permissions: {contents: write}
 jobs:
   a:
