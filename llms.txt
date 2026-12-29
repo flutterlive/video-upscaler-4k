@@ -1,0 +1,12 @@
+# UltraScale 4K
+
+> UltraScale 4K by QuicksterAI is a 100% free online video upscaler. Convert any video to 1080p, 2K, or 4K in the browser.
+
+Main URL: https://ultrascale4k.quicksterai.com/
+
+## Key pages and tools
+- [UltraScale 4K Video Upscaler](https://ultrascale4k.quicksterai.com/): Upload a video, choose 1080p, 2K, or 4K output, convert in the browser, and download the result with audio kept in sync.
+- [QuicksterAI](https://quicksterai.com/): Portfolio of free online tools.
+
+## Pricing
+This tool is 100% free to use.
