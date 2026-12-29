@@ -1,9 +1,0 @@
-name: Apply pro patches
-on: [workflow_dispatch, push]
-permissions: {contents: write}
-jobs:
-  a:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: "set -e; unzip -o website-pro-patches.zip -d /tmp/p; find /tmp/p -maxdepth 3; D=$(find /tmp/p -type d \\( -iname '*ultra*' -o -iname '*upscaler*' \\) | head -1); test -n \"$D\"; cp -R \"$D\"/. .; [ -f ads.txt ] || echo 'google.com, pub-4081579794928874, DIRECT, f08c47fec0942fa0' > ads.txt; rm -f website-pro-patches.zip .github/workflows/apply-patches.yml; git config user.name Rehman; git config user.email actions@github.com; git add -A; git commit -m 'Apply website pro-update patches'; git push"
