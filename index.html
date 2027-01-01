@@ -658,7 +658,7 @@
 
 </main>
 
-<footer>
+<footer><nav aria-label="Legal" style="text-align:center;padding:16px"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></nav>
   <div class="wrap foot-in">
     <div class="foot-brand">
       <span><b>UltraScale 4K</b> — free video upscaler by Rehman Flutter</span>
@@ -2832,5 +2832,5 @@ window.__ultrascale.offlineSupported=offlineSupported;
 
 
 
-</body>
+<script>(function(){function vis(e){return e&&!e.classList.contains('hidden')&&e.offsetParent!==null;}function sync(){var t=document.getElementById('progressTitle'),s=document.getElementById('progressSub'),p=document.getElementById('progressSection'),r=document.getElementById('resultSection'),pct=document.getElementById('progressPct'),st=document.getElementById('statusLine');if(!t)return;var done=vis(r)||(pct&&pct.textContent.trim()==='100%');var err=st&&/error|fail|cancel/i.test(st.textContent||'');if(done){t.textContent='Conversion complete';if(s)s.textContent='Your converted video is ready below.';}else if(err&&!vis(p)){t.textContent='Ready to convert';if(s)s.textContent='Something went wrong. Please check your video and try again.';}else if(vis(p)){if(!/^Converting/.test(t.textContent))t.textContent='Converting…';}else{t.textContent='Ready to convert';if(s&&/^Keep this tab/.test(s.textContent))s.textContent='Choose a video and quality, then start converting.';}}document.addEventListener('DOMContentLoaded',sync);setInterval(sync,500);sync();})();</script></body>
 </html>
